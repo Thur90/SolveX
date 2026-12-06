@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.vs/
+.vscode/
+__pycache__/
+*.pyc
+venv/
+.venv/
+env/
+*.pyproj.user
+*.suo
+*.log
+*.bak

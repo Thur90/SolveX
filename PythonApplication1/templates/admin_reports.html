@@ -1,0 +1,1244 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Analytics | SolveX</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        :root {
+            --bg: #070B14;
+            --sidebar: #0A0F1C;
+            --card: #0D1421;
+            --blue: #2583FF;
+            --muted: #8993A5;
+            --border: rgba(255,255,255,.07);
+            --danger: #FF6678;
+            --success: #49C28A;
+            --warning: #F2B84B;
+        }
+
+        body {
+            background: var(--bg);
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 255px;
+            height: 100vh;
+            background: var(--sidebar);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .sidebar-content {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 28px 18px 15px;
+            scrollbar-width: thin;
+            scrollbar-color: #253146 transparent;
+        }
+
+        .logo {
+            padding: 0 15px;
+            margin-bottom: 42px;
+        }
+
+            .logo h1 {
+                font-size: 27px;
+                font-weight: 800;
+                letter-spacing: -1px;
+            }
+
+            .logo .solve {
+                color: white;
+            }
+
+            .logo .x {
+                color: var(--blue);
+            }
+
+            .logo p {
+                color: #667085;
+                font-size: 10px;
+                letter-spacing: 1.5px;
+                margin-top: 6px;
+            }
+
+        .menu-title {
+            color: #667085;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 0 15px;
+            margin: 20px 0 12px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 11px 15px;
+            margin-bottom: 4px;
+            border-radius: 12px;
+            color: #8E99AB;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .25s;
+            border-left: 3px solid transparent;
+        }
+
+            .menu-item:hover {
+                background: rgba(37,131,255,.08);
+                color: white;
+            }
+
+            .menu-item.active {
+                background: linear-gradient( 90deg, rgba(37,131,255,.18), rgba(37,131,255,.04) );
+                color: white;
+                border-left: 3px solid var(--blue);
+            }
+
+        .icon {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-footer {
+            flex-shrink: 0;
+            padding: 12px 18px 18px;
+            background: var(--sidebar);
+            border-top: 1px solid var(--border);
+        }
+
+        .logout-item {
+            margin-bottom: 0;
+            color: var(--danger);
+            border: 1px solid rgba(255,102,120,.15);
+            background: rgba(255,102,120,.05);
+        }
+
+            .logout-item:hover {
+                background: rgba(255,102,120,.12);
+                color: #FF8C99;
+            }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 255px;
+            min-height: 100vh;
+            padding: 30px 38px 50px;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .topbar-left h2 {
+            font-size: 27px;
+            font-weight: 700;
+            letter-spacing: -.6px;
+        }
+
+        .topbar-left p {
+            color: #7D8799;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            background: var(--blue);
+            border: none;
+            color: white;
+            text-decoration: none;
+            padding: 11px 17px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+            white-space: nowrap;
+        }
+
+            .btn:hover {
+                background: #166FE5;
+            }
+
+        .reset {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 17px;
+            color: #AAB2BF;
+            background: #192231;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 12px;
+            transition: .2s;
+        }
+
+            .reset:hover {
+                background: #243248;
+                color: white;
+            }
+
+        /* ADMIN PROFILE */
+
+        .admin-profile-wrapper {
+            position: relative;
+            z-index: 200;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+            .admin-profile:hover,
+            .admin-profile:focus-visible {
+                background: rgba(37,131,255,.08);
+            }
+
+        .admin-avatar,
+        .hover-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg,#2583FF,#18336F);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .admin-info strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .admin-info span {
+            color: #667085;
+            font-size: 11px;
+        }
+
+        .profile-hover-card {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            width: 280px;
+            background: var(--card);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 15px 40px rgba(0,0,0,.45);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: .25s ease;
+            pointer-events: none;
+        }
+
+            .profile-hover-card::before {
+                content: "";
+                position: absolute;
+                top: -10px;
+                left: 0;
+                right: 0;
+                height: 12px;
+            }
+
+        .admin-profile-wrapper:hover .profile-hover-card,
+        .admin-profile-wrapper:focus-within .profile-hover-card {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .hover-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+            .hover-card-header strong {
+                display: block;
+                font-size: 14px;
+                margin-bottom: 3px;
+            }
+
+            .hover-card-header p {
+                color: #667085;
+                font-size: 10px;
+            }
+
+        .hover-divider {
+            height: 1px;
+            background: rgba(255,255,255,.07);
+            margin: 15px 0;
+        }
+
+        .hover-detail {
+            margin-bottom: 12px;
+        }
+
+            .hover-detail small {
+                display: block;
+                color: #667085;
+                font-size: 9px;
+                text-transform: uppercase;
+                letter-spacing: .8px;
+                margin-bottom: 4px;
+            }
+
+            .hover-detail p {
+                color: #E6EAF0;
+                font-size: 12px;
+                overflow-wrap: anywhere;
+            }
+
+        .hover-profile-link {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            background: rgba(37,131,255,.12);
+            border: 1px solid rgba(37,131,255,.2);
+            padding: 9px;
+            border-radius: 9px;
+            font-size: 11px;
+            transition: .2s;
+        }
+
+            .hover-profile-link:hover {
+                background: var(--blue);
+            }
+
+        /* HERO */
+
+        .hero {
+            background: radial-gradient( circle at 80% 20%, rgba(37,131,255,.16), transparent 32% ), linear-gradient(135deg,#101827,#0B111D);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .hero-label {
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 9px;
+        }
+
+        .hero h1 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* PANELS */
+
+        .panel,
+        .stat-card {
+            background: var(--card);
+            border: 1px solid rgba(255,255,255,.06);
+            border-radius: 18px;
+        }
+
+        .panel {
+            padding: 23px;
+            margin-bottom: 25px;
+        }
+
+            .panel h3 {
+                font-size: 16px;
+                margin-bottom: 18px;
+            }
+
+        /* FILTERS */
+
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(4,minmax(0,1fr));
+            gap: 14px;
+        }
+
+        .filter-group label {
+            display: block;
+            color: #8993A5;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            width: 100%;
+            padding: 12px;
+            background: #080E19;
+            color: white;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 11px;
+            outline: none;
+            font-size: 12px;
+        }
+
+            .filter-group input:focus,
+            .filter-group select:focus {
+                border-color: rgba(37,131,255,.5);
+                box-shadow: 0 0 0 3px rgba(37,131,255,.08);
+            }
+
+        .filter-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 17px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            padding: 21px;
+            transition: .25s;
+        }
+
+            .stat-card:hover {
+                transform: translateY(-3px);
+                border-color: rgba(37,131,255,.25);
+            }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .stat-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: rgba(37,131,255,.1);
+            color: var(--blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .stat-icon.red {
+                background: rgba(255,102,120,.1);
+                color: var(--danger);
+            }
+
+            .stat-icon.green {
+                background: rgba(73,194,138,.1);
+                color: var(--success);
+            }
+
+        .stat-value {
+            font-size: 29px;
+            font-weight: 700;
+            margin: 15px 0 7px;
+        }
+
+            .stat-value.red {
+                color: var(--danger);
+            }
+
+            .stat-value.green {
+                color: var(--success);
+            }
+
+        .stat-note {
+            color: #6E788A;
+            font-size: 11px;
+        }
+
+        /* REPORT TABLE */
+
+        .table-panel {
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 23px;
+            border-bottom: 1px solid rgba(255,255,255,.06);
+        }
+
+            .table-header h3 {
+                margin: 0;
+            }
+
+        .record-count {
+            color: #667085;
+            font-size: 11px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1100px;
+            border-collapse: collapse;
+        }
+
+        th {
+            padding: 14px 16px;
+            color: #667085;
+            font-size: 10px;
+            text-align: left;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 16px;
+            color: #C8D0DC;
+            font-size: 12px;
+            border-top: 1px solid rgba(255,255,255,.05);
+        }
+
+            td strong {
+                color: var(--blue);
+            }
+
+        tbody tr {
+            transition: .2s;
+        }
+
+            tbody tr:hover {
+                background: rgba(255,255,255,.025);
+            }
+
+        /* BADGES */
+
+        .badge {
+            display: inline-flex;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: rgba(37,131,255,.1);
+            color: var(--blue);
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+            .badge.urgent {
+                background: rgba(255,102,120,.1);
+                color: var(--danger);
+            }
+
+        .status-badge {
+            display: inline-flex;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .pending {
+            background: rgba(242,184,75,.1);
+            color: var(--warning);
+        }
+
+        .in-progress {
+            background: rgba(37,131,255,.1);
+            color: var(--blue);
+        }
+
+        .resolved {
+            background: rgba(73,194,138,.1);
+            color: var(--success);
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px;
+            color: #8993A5;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+            .filters {
+                grid-template-columns: repeat(2,1fr);
+            }
+        }
+
+        @media (max-width: 800px) {
+            .sidebar {
+                width: 70px;
+            }
+
+            .sidebar-content {
+                padding: 20px 8px;
+            }
+
+            .sidebar-footer {
+                padding: 10px 8px;
+            }
+
+            .logo {
+                text-align: center;
+                padding: 0;
+                margin-bottom: 30px;
+            }
+
+                .logo h1 {
+                    font-size: 0;
+                }
+
+                    .logo h1::after {
+                        content: "X";
+                        font-size: 22px;
+                        color: var(--blue);
+                    }
+
+                .logo p,
+                .menu-title,
+                .menu-item span:not(.icon) {
+                    display: none;
+                }
+
+            .menu-item {
+                justify-content: center;
+                padding: 13px 5px;
+            }
+
+            .main {
+                margin-left: 70px;
+                padding: 22px;
+            }
+
+            .admin-info {
+                display: none;
+            }
+
+            .profile-hover-card {
+                width: min(280px,calc(100vw - 90px));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .topbar {
+                flex-wrap: wrap;
+            }
+
+            .topbar-left h2 {
+                font-size: 21px;
+            }
+
+            .topbar-actions {
+                flex-wrap: wrap;
+            }
+
+            .hero {
+                padding: 23px;
+            }
+
+            .stats,
+            .filters {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-actions {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-content">
+
+            <div class="logo">
+                <h1>
+                    <span class="solve">Solve</span><span class="x">X</span>
+                </h1>
+                <p>ADMIN CONTROL CENTER</p>
+            </div>
+
+            <div class="menu-title">Main Menu</div>
+
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="menu-item">
+                <span class="icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{{ url_for('admin_all_complaints') }}"
+               class="menu-item">
+                <span class="icon">☰</span>
+                <span>All Complaints</span>
+            </a>
+
+            <a href="{{ url_for('admin_urgent_complaints') }}"
+               class="menu-item">
+                <span class="icon">⚠</span>
+                <span>Urgent Complaints</span>
+            </a>
+
+            <a href="{{ url_for('admin_ai_insights') }}"
+               class="menu-item">
+                <span class="icon">◉</span>
+                <span>AI Insights</span>
+            </a>
+
+            <div class="menu-title">Management</div>
+
+            <a href="{{ url_for('admin_users') }}"
+               class="menu-item">
+                <span class="icon">♙</span>
+                <span>Users</span>
+            </a>
+
+            <a href="{{ url_for('admin_employees') }}"
+               class="menu-item">
+                <span class="icon">♧</span>
+                <span>Employees</span>
+            </a>
+
+            <a href="{{ url_for('admin_reports') }}"
+               class="menu-item active">
+                <span class="icon">▥</span>
+                <span>Reports</span>
+            </a>
+
+            <div class="menu-title">System</div>
+
+            <a href="{{ url_for('admin_settings') }}"
+               class="menu-item">
+                <span class="icon">⚙</span>
+                <span>Settings</span>
+            </a>
+
+        </div>
+
+        <!-- FIXED LOGOUT -->
+
+        <div class="sidebar-footer">
+            <a href="{{ url_for('logout') }}"
+               class="menu-item logout-item">
+                <span class="icon">↪</span>
+                <span>Logout</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <div class="topbar-left">
+                <h2>Reports &amp; Analytics</h2>
+                <p>Monitor complaint performance and generate reports</p>
+            </div>
+
+            <div class="topbar-actions">
+
+                <!-- EXPORT CSV -->
+
+                <a class="btn"
+                   href="{{ url_for('admin_export_reports',
+                        status=status,
+                        priority=priority,
+                        start_date=start_date,
+                        end_date=end_date) }}">
+                    ↓ Export CSV
+                </a>
+
+                <!-- ADMIN PROFILE -->
+                {% set admin = admin_info if admin_info is defined and admin_info else {} %}
+
+                <div class="admin-profile-wrapper">
+
+                    <div class="admin-profile"
+                         tabindex="0"
+                         aria-label="Administrator profile information">
+
+                        <div class="admin-avatar">
+                            {{ (admin.full_name or 'A')[0] | upper }}
+                        </div>
+
+                        <div class="admin-info">
+                            <strong>
+                                {{ admin.full_name or 'Administrator' }}
+                            </strong>
+                            <span>System Admin</span>
+                        </div>
+
+                    </div>
+
+                    <div class="profile-hover-card">
+
+                        <div class="hover-card-header">
+
+                            <div class="hover-avatar">
+                                {{ (admin.full_name or 'A')[0] | upper }}
+                            </div>
+
+                            <div>
+                                <strong>
+                                    {{ admin.full_name or 'Administrator' }}
+                                </strong>
+                                <p>System Administrator</p>
+                            </div>
+
+                        </div>
+
+                        <div class="hover-divider"></div>
+
+                        <div class="hover-detail">
+                            <small>Email Address</small>
+                            <p>{{ admin.email or 'Not provided' }}</p>
+                        </div>
+
+                        <div class="hover-detail">
+                            <small>Phone Number</small>
+                            <p>{{ admin.phone or 'Not provided' }}</p>
+                        </div>
+
+                        <div class="hover-detail">
+                            <small>Account Role</small>
+                            <p>Administrator</p>
+                        </div>
+
+                        <a href="{{ url_for('admin_settings') }}"
+                           class="hover-profile-link">
+                            View Profile &amp; Settings →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-label">REPORTING &amp; ANALYTICS</div>
+
+            <h1>Complaint Performance Overview</h1>
+
+            <p>
+                Analyze customer complaints, track resolution performance,
+                apply filters, and export reports for further analysis.
+            </p>
+
+        </section>
+
+        <!-- FILTERS -->
+
+        <section class="panel">
+
+            <h3>Filter Reports</h3>
+
+            <form method="GET"
+                  action="{{ url_for('admin_reports') }}">
+
+                <div class="filters">
+
+                    <!-- STATUS -->
+
+                    <div class="filter-group">
+
+                        <label for="status">Status</label>
+
+                        <select name="status" id="status">
+
+                            <option value="">All Statuses</option>
+
+                            <option value="Pending"
+                                    {{ 'selected' if status == 'Pending' else '' }}>
+                                Pending
+                            </option>
+
+                            <option value="In Progress"
+                                    {{ 'selected' if status == 'In Progress' else '' }}>
+                                In Progress
+                            </option>
+
+                            <option value="Resolved"
+                                    {{ 'selected' if status == 'Resolved' else '' }}>
+                                Resolved
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- PRIORITY -->
+
+                    <div class="filter-group">
+
+                        <label for="priority">Priority</label>
+
+                        <select name="priority" id="priority">
+
+                            <option value="">All Priorities</option>
+
+                            <option value="Low"
+                                    {{ 'selected' if priority == 'Low' else '' }}>
+                                Low
+                            </option>
+
+                            <option value="Normal"
+                                    {{ 'selected' if priority == 'Normal' else '' }}>
+                                Normal
+                            </option>
+
+                            <option value="Medium"
+                                    {{ 'selected' if priority == 'Medium' else '' }}>
+                                Medium
+                            </option>
+
+                            <option value="High"
+                                    {{ 'selected' if priority == 'High' else '' }}>
+                                High
+                            </option>
+
+                            <option value="Urgent"
+                                    {{ 'selected' if priority == 'Urgent' else '' }}>
+                                Urgent
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- START DATE -->
+
+                    <div class="filter-group">
+
+                        <label for="start_date">Start Date</label>
+
+                        <input type="date"
+                               id="start_date"
+                               name="start_date"
+                               value="{{ start_date }}">
+
+                    </div>
+
+                    <!-- END DATE -->
+
+                    <div class="filter-group">
+
+                        <label for="end_date">End Date</label>
+
+                        <input type="date"
+                               id="end_date"
+                               name="end_date"
+                               value="{{ end_date }}">
+
+                    </div>
+
+                </div>
+
+                <div class="filter-actions">
+
+                    <button class="btn" type="submit">
+                        Apply Filters
+                    </button>
+
+                    <a class="reset"
+                       href="{{ url_for('admin_reports') }}">
+                        Reset
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- STATISTICS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">Total Complaints</span>
+                    <div class="stat-icon">▣</div>
+                </div>
+
+                <div class="stat-value">{{ total }}</div>
+
+                <div class="stat-note">Complaints in selected report</div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">Pending</span>
+                    <div class="stat-icon">◷</div>
+                </div>
+
+                <div class="stat-value">{{ pending }}</div>
+
+                <div class="stat-note">Waiting for review</div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">In Progress</span>
+                    <div class="stat-icon">↻</div>
+                </div>
+
+                <div class="stat-value">{{ in_progress }}</div>
+
+                <div class="stat-note">Currently being handled</div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">Resolved</span>
+                    <div class="stat-icon green">✓</div>
+                </div>
+
+                <div class="stat-value green">{{ resolved }}</div>
+
+                <div class="stat-note">Successfully resolved cases</div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">Urgent</span>
+                    <div class="stat-icon red">⚠</div>
+                </div>
+
+                <div class="stat-value red">{{ urgent }}</div>
+
+                <div class="stat-note">Urgent priority complaints</div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">Resolution Rate</span>
+                    <div class="stat-icon green">%</div>
+                </div>
+
+                <div class="stat-value green">
+                    {{ resolution_rate }}%
+                </div>
+
+                <div class="stat-note">Percentage of resolved complaints</div>
+
+            </div>
+
+        </section>
+
+        <!-- REPORT TABLE -->
+
+        <section class="panel table-panel">
+
+            <div class="table-header">
+
+                <h3>Complaint Report</h3>
+
+                <span class="record-count">
+                    {{ total }} records
+                </span>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Complaint ID</th>
+                            <th>Customer</th>
+                            <th>Subject</th>
+                            <th>Category</th>
+                            <th>Sentiment</th>
+                            <th>Priority</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for complaint in complaints %}
+
+                        {% set complaint_status = complaint.status or 'Pending' %}
+
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    #{{ complaint.complaint_id }}
+                                </strong>
+                            </td>
+
+                            <td>
+                                {{ complaint.customer_name }}
+                            </td>
+
+                            <td>
+                                {{ complaint.subject }}
+                            </td>
+
+                            <td>
+                                {{ complaint.category }}
+                            </td>
+
+                            <td>
+                                {{ complaint.sentiment }}
+                            </td>
+
+                            <td>
+                                <span class="badge
+                                    {% if complaint.priority == 'Urgent' %}
+                                        urgent
+                                    {% endif %}
+                                ">
+                                    {{ complaint.priority }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ complaint.department }}
+                            </td>
+
+                            <td>
+                                <span class="status-badge
+                                    {% if complaint_status == 'Pending' %}
+                                        pending
+                                    {% elif complaint_status == 'In Progress' %}
+                                        in-progress
+                                    {% elif complaint_status == 'Resolved' %}
+                                        resolved
+                                    {% endif %}
+                                ">
+                                    {{ complaint_status }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{
+                                    complaint.created_at.strftime('%d %b %Y')
+                                    if complaint.created_at else '—'
+                                }}
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="9" class="empty">
+                                No complaints match the selected filters.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

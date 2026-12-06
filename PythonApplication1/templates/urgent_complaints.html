@@ -1,0 +1,1013 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urgent Complaints | SolveX</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        :root {
+            --bg: #070B14;
+            --sidebar: #0A0F1C;
+            --card: #0D1421;
+            --inner: #10192A;
+            --blue: #2583FF;
+            --muted: #8993A5;
+            --border: rgba(255,255,255,.07);
+            --red: #FF6678;
+            --green: #49C28A;
+            --yellow: #F2B84B;
+        }
+
+        body {
+            background: var(--bg);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 255px;
+            height: 100vh;
+            background: var(--sidebar);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .sidebar-content {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 28px 18px 15px;
+            scrollbar-width: thin;
+            scrollbar-color: #253146 transparent;
+        }
+
+        .logo {
+            padding: 0 15px;
+            margin-bottom: 42px;
+        }
+
+            .logo h1 {
+                font-size: 27px;
+                font-weight: 800;
+                letter-spacing: -1px;
+            }
+
+            .logo .solve {
+                color: #fff;
+            }
+
+            .logo .x {
+                color: var(--blue);
+            }
+
+            .logo p {
+                color: #667085;
+                font-size: 10px;
+                letter-spacing: 1.5px;
+                margin-top: 6px;
+            }
+
+        .menu-title {
+            color: #667085;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 0 15px;
+            margin: 20px 0 12px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 11px 15px;
+            margin-bottom: 4px;
+            border-radius: 12px;
+            color: #8E99AB;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .25s;
+            border-left: 3px solid transparent;
+        }
+
+            .menu-item:hover {
+                background: rgba(37,131,255,.08);
+                color: white;
+            }
+
+            .menu-item.active {
+                background: linear-gradient( 90deg, rgba(37,131,255,.18), rgba(37,131,255,.04) );
+                color: white;
+                border-left-color: var(--blue);
+            }
+
+        .icon {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-footer {
+            flex-shrink: 0;
+            padding: 12px 18px 18px;
+            background: var(--sidebar);
+            border-top: 1px solid var(--border);
+        }
+
+        .logout-item {
+            margin-bottom: 0;
+            color: var(--red);
+            border: 1px solid rgba(255,102,120,.15);
+            background: rgba(255,102,120,.05);
+        }
+
+            .logout-item:hover {
+                background: rgba(255,102,120,.12);
+                color: #FF8C99;
+            }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 255px;
+            min-height: 100vh;
+            padding: 30px 38px 50px;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 32px;
+        }
+
+        .page-title h1 {
+            font-size: 27px;
+            font-weight: 700;
+            letter-spacing: -.6px;
+            margin-bottom: 6px;
+        }
+
+        .page-title p {
+            color: #7D8799;
+            font-size: 13px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .notification {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #C5D0DF;
+            text-decoration: none;
+            font-size: 20px;
+            transition: .2s;
+        }
+
+            .notification:hover {
+                color: white;
+                border-color: rgba(37,131,255,.4);
+            }
+
+        .notification-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 7px;
+            height: 7px;
+            background: var(--blue);
+            border-radius: 50%;
+        }
+
+        /* EMPLOYEE PROFILE */
+
+        .employee-profile-wrapper {
+            position: relative;
+            z-index: 200;
+        }
+
+        .employee-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+            .employee-profile:hover,
+            .employee-profile:focus-visible {
+                background: rgba(37,131,255,.08);
+            }
+
+        .employee-avatar,
+        .hover-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg,#2583FF,#18336F);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .employee-info strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .employee-info span {
+            display: block;
+            color: #667085;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .profile-hover-card {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            width: 280px;
+            background: var(--card);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 15px 40px rgba(0,0,0,.45);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: .25s ease;
+            pointer-events: none;
+        }
+
+            .profile-hover-card::before {
+                content: "";
+                position: absolute;
+                top: -10px;
+                left: 0;
+                right: 0;
+                height: 12px;
+            }
+
+        .employee-profile-wrapper:hover .profile-hover-card,
+        .employee-profile-wrapper:focus-within .profile-hover-card {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .hover-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+            .hover-card-header strong {
+                display: block;
+                font-size: 14px;
+                margin-bottom: 4px;
+            }
+
+            .hover-card-header p {
+                color: #667085;
+                font-size: 10px;
+            }
+
+        .hover-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 15px 0;
+        }
+
+        .hover-detail {
+            margin-bottom: 12px;
+        }
+
+            .hover-detail small {
+                display: block;
+                color: #667085;
+                font-size: 10px;
+                text-transform: uppercase;
+                letter-spacing: .8px;
+                margin-bottom: 4px;
+            }
+
+            .hover-detail p {
+                color: #E6EAF0;
+                font-size: 12px;
+            }
+
+        .hover-profile-link {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            background: rgba(37,131,255,.12);
+            border: 1px solid rgba(37,131,255,.2);
+            padding: 10px;
+            border-radius: 9px;
+            font-size: 11px;
+            transition: .2s;
+        }
+
+            .hover-profile-link:hover {
+                background: var(--blue);
+            }
+
+        /* URGENT BANNER */
+
+        .urgent-banner {
+            background: linear-gradient( 135deg, rgba(255,102,120,.10), var(--card) 65% );
+            border: 1px solid rgba(255,102,120,.18);
+            border-radius: 18px;
+            padding: 25px 27px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .urgent-left {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+        }
+
+        .urgent-icon {
+            width: 54px;
+            height: 54px;
+            flex-shrink: 0;
+            border-radius: 15px;
+            background: rgba(255,102,120,.10);
+            border: 1px solid rgba(255,102,120,.22);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--red);
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .urgent-banner h2 {
+            font-size: 18px;
+            margin-bottom: 7px;
+        }
+
+        .urgent-banner p {
+            color: #8B96A9;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .urgent-number {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+            .urgent-number strong {
+                display: block;
+                color: var(--red);
+                font-size: 32px;
+                font-weight: 800;
+            }
+
+            .urgent-number span {
+                display: block;
+                color: #8993A5;
+                font-size: 11px;
+                margin-top: 4px;
+            }
+
+        /* TABLE */
+
+        .table-panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 23px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+            .table-header h3 {
+                font-size: 15px;
+                font-weight: 700;
+            }
+
+            .table-header span {
+                color: #788395;
+                font-size: 11px;
+            }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+
+        th {
+            text-align: left;
+            padding: 16px 18px;
+            color: #79859A;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            background: #0B1220;
+        }
+
+        td {
+            padding: 17px 18px;
+            border-top: 1px solid rgba(255,255,255,.045);
+            font-size: 12px;
+            color: #B8C1D0;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover td {
+            background: rgba(37,131,255,.035);
+        }
+
+        .complaint-id {
+            color: #79B0FF;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .complaint-subject {
+            display: block;
+            color: #8D99AC;
+            margin-top: 6px;
+            font-size: 11px;
+            max-width: 240px;
+            overflow-wrap: anywhere;
+        }
+
+        .customer-name {
+            color: white;
+            font-weight: 600;
+        }
+
+        .customer-email {
+            display: block;
+            color: #788395;
+            font-size: 10px;
+            margin-top: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .category {
+            color: #AAB6C8;
+        }
+
+        /* BADGES */
+
+        .priority,
+        .status,
+        .sentiment {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .priority {
+            background: rgba(255,102,120,.1);
+            color: var(--red);
+        }
+
+        .priority-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--red);
+        }
+
+        .status.pending {
+            background: rgba(242,184,75,.1);
+            color: var(--yellow);
+        }
+
+        .status.in-progress {
+            background: rgba(37,131,255,.1);
+            color: #79B0FF;
+        }
+
+        .status.resolved {
+            background: rgba(73,194,138,.1);
+            color: var(--green);
+        }
+
+        .sentiment.negative {
+            background: rgba(255,102,120,.1);
+            color: var(--red);
+        }
+
+        .sentiment.positive {
+            background: rgba(73,194,138,.1);
+            color: var(--green);
+        }
+
+        .sentiment.neutral {
+            background: rgba(150,160,175,.1);
+            color: #A5ADBA;
+        }
+
+        .view-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 16px;
+            border-radius: 9px;
+            background: var(--blue);
+            color: white;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+            .view-btn:hover {
+                background: #176FFF;
+                transform: translateY(-1px);
+            }
+
+        /* EMPTY STATE */
+
+        .empty {
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .empty-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 18px;
+            border-radius: 16px;
+            background: rgba(73,194,138,.09);
+            border: 1px solid rgba(73,194,138,.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--green);
+            font-size: 26px;
+        }
+
+        .empty h3 {
+            font-size: 15px;
+            margin-bottom: 9px;
+        }
+
+        .empty p {
+            color: #8993A5;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+            .sidebar {
+                width: 70px;
+            }
+
+            .sidebar-content {
+                padding: 20px 8px;
+            }
+
+            .sidebar-footer {
+                padding: 10px 8px;
+            }
+
+            .logo {
+                text-align: center;
+                padding: 0;
+                margin-bottom: 30px;
+            }
+
+                .logo h1 {
+                    font-size: 0;
+                }
+
+                    .logo h1::after {
+                        content: "X";
+                        font-size: 22px;
+                        color: var(--blue);
+                    }
+
+                .logo p,
+                .menu-title,
+                .menu-item span:not(.icon) {
+                    display: none;
+                }
+
+            .menu-item {
+                justify-content: center;
+                padding: 13px 5px;
+            }
+
+            .main {
+                margin-left: 70px;
+                padding: 22px;
+            }
+
+            .employee-info {
+                display: none;
+            }
+
+            .urgent-banner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .urgent-number {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .main {
+                padding: 18px;
+            }
+
+            .topbar {
+                flex-wrap: wrap;
+            }
+
+            .page-title h1 {
+                font-size: 21px;
+            }
+
+            .urgent-banner {
+                padding: 20px;
+            }
+
+            .urgent-left {
+                align-items: flex-start;
+            }
+
+            .table-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .profile-hover-card {
+                width: min(280px,calc(100vw - 90px));
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-content">
+
+            <div class="logo">
+                <h1>
+                    <span class="solve">Solve</span><span class="x">X</span>
+                </h1>
+                <p>EMPLOYEE WORKSPACE</p>
+            </div>
+
+            <div class="menu-title">Main Menu</div>
+
+            <a href="{{ url_for('employee_dashboard') }}"
+               class="menu-item">
+                <span class="icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/employee/dashboard#complaints"
+               class="menu-item">
+                <span class="icon">☰</span>
+                <span>Complaint Queue</span>
+            </a>
+
+            <a href="{{ url_for('employee_urgent_complaints') }}"
+               class="menu-item active">
+                <span class="icon">⚠</span>
+                <span>Urgent Complaints</span>
+            </a>
+
+           <a href="{{ url_for('employee_ai_insights') }}"
+               class="menu-item">
+                <span class="icon">◉</span>
+                <span>AI Insights</span>
+            </a>
+
+            <a href="/employee/notifications"
+               class="menu-item">
+                <span class="icon">◌</span>
+                <span>Notifications</span>
+            </a>
+
+            <div class="menu-title">Account</div>
+
+            <a href="{{ url_for('employee_profile') }}"
+               class="menu-item">
+                <span class="icon">♙</span>
+                <span>Profile</span>
+            </a>
+
+            <a href="{{ url_for('employee_settings') }}"
+               class="menu-item">
+                <span class="icon">⚙</span>
+                <span>Settings</span>
+            </a>
+
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="/logout" class="menu-item logout-item">
+                <span class="icon">↪</span>
+                <span>Logout</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <div class="page-title">
+                <h1>Urgent Complaints</h1>
+                <p>Complaints requiring immediate attention.</p>
+            </div>
+
+            <div class="top-actions">
+
+                <a href="/employee/notifications"
+                   class="notification"
+                   aria-label="Notifications">
+                    ◌
+                    <span class="notification-badge"></span>
+                </a>
+
+                {% set employee_name = session.get('user_name', 'Employee') %}
+
+                <div class="employee-profile-wrapper">
+
+                    <div class="employee-profile"
+                         tabindex="0"
+                         aria-label="Employee profile information">
+
+                        <div class="employee-avatar">
+                            {{ employee_name[0]|upper }}
+                        </div>
+
+                        <div class="employee-info">
+                            <strong>{{ employee_name }}</strong>
+                            <span>Customer Service</span>
+                        </div>
+
+                    </div>
+
+                    <div class="profile-hover-card">
+
+                        <div class="hover-card-header">
+
+                            <div class="hover-avatar">
+                                {{ employee_name[0]|upper }}
+                            </div>
+
+                            <div>
+                                <strong>{{ employee_name }}</strong>
+                                <p>Customer Service Employee</p>
+                            </div>
+
+                        </div>
+
+                        <div class="hover-divider"></div>
+
+                        <div class="hover-detail">
+                            <small>Account Role</small>
+                            <p>Employee</p>
+                        </div>
+
+                        <div class="hover-detail">
+                            <small>Workspace</small>
+                            <p>SolveX Customer Support</p>
+                        </div>
+
+                        <a href="{{ url_for('employee_profile') }}"
+                           class="hover-profile-link">
+                            View Profile →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- URGENT SUMMARY -->
+
+        <div class="urgent-banner">
+
+            <div class="urgent-left">
+
+                <div class="urgent-icon">!</div>
+
+                <div>
+                    <h2>Immediate Attention Required</h2>
+                    <p>
+                        These complaints have been identified
+                        as urgent by the SolveX AI system.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="urgent-number">
+                <strong>{{ urgent_count }}</strong>
+                <span>Urgent Complaints</span>
+            </div>
+
+        </div>
+
+        <!-- COMPLAINTS TABLE -->
+
+        <div class="table-panel">
+
+            <div class="table-header">
+                <h3>Urgent Complaint Queue</h3>
+                <span>AI Priority Detection</span>
+            </div>
+
+            {% if complaints %}
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Complaint</th>
+                            <th>Customer</th>
+                            <th>Category</th>
+                            <th>Sentiment</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for complaint in complaints %}
+
+                        <tr>
+
+                            <td>
+                                <span class="complaint-id">
+                                    #{{ complaint.complaint_id }}
+                                </span>
+
+                                <span class="complaint-subject">
+                                    {{ complaint.subject }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="customer-name">
+                                    {{ complaint.customer_name }}
+                                </span>
+
+                                <span class="customer-email">
+                                    {{ complaint.customer_email }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="category">
+                                    {{ complaint.category or "Uncategorized" }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {% set sentiment = (complaint.sentiment or 'Neutral')|lower %}
+
+                                <span class="sentiment {{ sentiment }}">
+                                    {{ complaint.sentiment or "Neutral" }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="priority">
+                                    <span class="priority-dot"></span>
+                                    URGENT
+                                </span>
+                            </td>
+
+                            <td>
+                                {% set status_class = (complaint.status or '')|lower|replace(' ', '-') %}
+
+                                <span class="status {{ status_class }}">
+                                    {{ complaint.status }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <a href="{{ url_for('employee_complaint', complaint_id=complaint.complaint_id) }}"
+                                   class="view-btn">
+                                    View
+                                </a>
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty">
+
+                <div class="empty-icon">✓</div>
+
+                <h3>No Urgent Complaints</h3>
+
+                <p>
+                    Great! There are currently no complaints
+                    requiring immediate attention.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</body>
+</html>

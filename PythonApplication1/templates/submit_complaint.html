@@ -1,0 +1,681 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolveX | New Complaint</title>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient( circle at 85% 15%, rgba(22,119,255,0.14), transparent 28% ), radial-gradient( circle at 10% 90%, rgba(36,91,255,0.08), transparent 30% ), #070B14;
+            color: #ffffff;
+        }
+
+            body::before {
+                content: "";
+                position: fixed;
+                width: 450px;
+                height: 450px;
+                background: rgba(22,119,255,0.07);
+                filter: blur(120px);
+                border-radius: 50%;
+                top: -180px;
+                right: -100px;
+                pointer-events: none;
+            }
+
+        /* ---------- TOP BAR ---------- */
+
+        .topbar {
+            height: 76px;
+            padding: 0 45px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            background: rgba(7,11,20,0.78);
+            backdrop-filter: blur(18px);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+            .logo span {
+                color: #1677FF;
+            }
+
+        .back-btn {
+            text-decoration: none;
+            color: #b7c0d4;
+            font-size: 14px;
+            padding: 10px 16px;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+            .back-btn:hover {
+                color: white;
+                border-color: rgba(22,119,255,0.5);
+                background: rgba(22,119,255,0.08);
+            }
+
+        /* ---------- MAIN ---------- */
+
+        .container {
+            width: min(1100px, 92%);
+            margin: 55px auto 80px;
+        }
+
+        .page-heading {
+            margin-bottom: 35px;
+        }
+
+        .small-label {
+            color: #1677FF;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .page-heading h1 {
+            font-size: 38px;
+            line-height: 1.15;
+            margin-bottom: 12px;
+        }
+
+        .page-heading p {
+            color: #8993a8;
+            font-size: 15px;
+            max-width: 650px;
+            line-height: 1.7;
+        }
+
+        /* ---------- LAYOUT ---------- */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.7fr 0.9fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        /* ---------- FORM CARD ---------- */
+
+        .form-card {
+            background: rgba(16,22,35,0.78);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.025);
+            backdrop-filter: blur(20px);
+        }
+
+            .form-card h2 {
+                font-size: 20px;
+                margin-bottom: 7px;
+            }
+
+            .form-card .subtitle {
+                color: #788399;
+                font-size: 13px;
+                margin-bottom: 30px;
+            }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            color: #dce2ee;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .required {
+            color: #1677FF;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            border: 1px solid rgba(255,255,255,0.09);
+            outline: none;
+            background: rgba(7,11,20,0.75);
+            color: white;
+            border-radius: 11px;
+            padding: 14px 15px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input {
+            height: 50px;
+        }
+
+        textarea {
+            min-height: 180px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+            input::placeholder,
+            textarea::placeholder {
+                color: #566176;
+            }
+
+            input:focus,
+            textarea:focus {
+                border-color: rgba(22,119,255,0.65);
+                box-shadow: 0 0 0 3px rgba(22,119,255,0.08), 0 0 25px rgba(22,119,255,0.06);
+            }
+
+        .description-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #counter {
+            color: #58647a;
+            font-size: 11px;
+        }
+
+        /* ---------- ATTACHMENT ---------- */
+
+        .upload-box {
+            border: 1px dashed rgba(255,255,255,0.13);
+            border-radius: 12px;
+            padding: 22px;
+            text-align: center;
+            background: rgba(7,11,20,0.35);
+            transition: 0.3s;
+        }
+
+            .upload-box:hover {
+                border-color: rgba(22,119,255,0.45);
+                background: rgba(22,119,255,0.03);
+            }
+
+        .upload-icon {
+            font-size: 25px;
+            margin-bottom: 8px;
+            opacity: 0.8;
+        }
+
+        .upload-box p {
+            color: #8993a8;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .upload-box input {
+            height: auto;
+            padding: 0;
+            border: none;
+            background: transparent;
+            font-size: 12px;
+            color: #788399;
+        }
+
+        /* ---------- BUTTON ---------- */
+
+        .submit-btn {
+            width: 100%;
+            height: 53px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient( 135deg, #1677FF, #245BFF );
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(22,119,255,0.20);
+            transition: 0.3s;
+        }
+
+            .submit-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 14px 35px rgba(22,119,255,0.30);
+            }
+
+            .submit-btn:disabled {
+                opacity: 0.7;
+                cursor: wait;
+                transform: none;
+            }
+
+        /* ---------- AI CARD ---------- */
+
+        .ai-card {
+            position: sticky;
+            top: 105px;
+            background: linear-gradient( 145deg, rgba(20,29,48,0.95), rgba(11,17,29,0.95) );
+            border: 1px solid rgba(22,119,255,0.20);
+            border-radius: 20px;
+            padding: 28px;
+            overflow: hidden;
+        }
+
+            .ai-card::before {
+                content: "";
+                position: absolute;
+                width: 180px;
+                height: 180px;
+                background: rgba(22,119,255,0.12);
+                filter: blur(70px);
+                top: -80px;
+                right: -50px;
+            }
+
+        .ai-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: rgba(22,119,255,0.12);
+            border: 1px solid rgba(22,119,255,0.20);
+            font-size: 22px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .ai-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .ai-card > p {
+            color: #8490a7;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .ai-feature {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 13px 0;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .feature-dot {
+            width: 8px;
+            height: 8px;
+            margin-top: 5px;
+            border-radius: 50%;
+            background: #1677FF;
+            box-shadow: 0 0 12px rgba(22,119,255,0.8);
+            flex-shrink: 0;
+        }
+
+        .ai-feature strong {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .ai-feature span {
+            color: #6f7b91;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        /* ---------- INFO ---------- */
+
+        .privacy-note {
+            margin-top: 17px;
+            color: #59657a;
+            font-size: 11px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        /* ---------- SUCCESS MESSAGE ---------- */
+
+        .success-message {
+            margin-bottom: 20px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: rgba(34,197,94,0.10);
+            border: 1px solid rgba(34,197,94,0.25);
+            color: #8ff0aa;
+            font-size: 13px;
+        }
+
+        /* ---------- ERROR MESSAGE ---------- */
+
+        .error-message {
+            margin-bottom: 20px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: rgba(239,68,68,0.10);
+            border: 1px solid rgba(239,68,68,0.25);
+            color: #ff9b9b;
+            font-size: 13px;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+
+        @media (max-width: 800px) {
+
+            .topbar {
+                padding: 0 20px;
+            }
+
+            .container {
+                margin-top: 35px;
+            }
+
+            .page-heading h1 {
+                font-size: 30px;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ai-card {
+                position: static;
+            }
+
+            .form-card,
+            .ai-card {
+                padding: 23px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- TOP BAR -->
+    <header class="topbar">
+        <div class="logo">
+
+            Solve<span>X</span>
+        </div>
+        <a href="/customer/dashboard"
+           class="back-btn">
+
+            ← Back to Dashboard
+        </a>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+        <section class="page-heading">
+            <div class="small-label">
+
+                CUSTOMER SUPPORT
+            </div>
+            <h1>
+
+                Tell us what happened.
+            </h1>
+            <p>
+
+                Describe your issue clearly and our intelligent system
+
+                will help route your complaint to the right department.
+            </p>
+        </section>
+
+        <div class="content-grid">
+
+            <!-- FORM -->
+            <section class="form-card">
+                <h2>
+
+                    Submit a Complaint
+                </h2>
+                <p class="subtitle">
+
+                    Please provide the details below so we can assist you better.
+                </p>
+
+                <!-- ERROR -->
+                {% if error %}
+                <div class="error-message">
+
+                    {{ error }}
+                </div>
+
+                {% endif %}
+
+                <!-- FORM -->
+                <form id="complaintForm"
+                      action="/customer/complaint/new"
+                      method="POST">
+
+                    <!-- SUBJECT -->
+                    <div class="form-group">
+                        <label>
+
+                            Complaint Subject
+                            <span class="required">*</span>
+                        </label>
+                        <input type="text"
+                               id="subject"
+                               name="subject"
+                               placeholder="e.g. Unable to access my account"
+                               maxlength="200"
+                               required>
+                    </div>
+
+                    <!-- DESCRIPTION -->
+                    <div class="form-group">
+                        <div class="description-header">
+                            <label>
+
+                                Describe Your Complaint
+                                <span class="required">*</span>
+                            </label>
+                            <span id="counter">
+
+                                0 / 1000
+                            </span>
+                        </div>
+
+<textarea id="description"
+          name="description"
+          maxlength="1000"
+          placeholder="Please explain what happened, when it happened, and any relevant details..."
+          required></textarea>
+                    </div>
+
+                    <!-- ATTACHMENT -->
+                    <div class="form-group">
+                        <label>
+
+                            Supporting Attachment
+                            <span style="color:#59657a;">
+
+                                (Optional)
+                            </span>
+                        </label>
+
+                        <div class="upload-box">
+                            <div class="upload-icon">
+
+                                📎
+                            </div>
+                            <p>
+
+                                Attach a screenshot or document that may help us understand your issue.
+                            </p>
+                            <input type="file"
+                                   id="attachment"
+                                   name="attachment"
+                                   accept=".jpg,.jpeg,.png,.pdf">
+                        </div>
+                    </div>
+
+                    <!-- SUBMIT -->
+                    <button type="submit"
+                            class="submit-btn"
+                            id="submitButton">
+
+                        Submit Complaint
+                    </button>
+
+                    <p class="privacy-note">
+
+                        Your complaint information will be handled securely.
+                    </p>
+                </form>
+            </section>
+
+            <!-- AI INFORMATION -->
+            <aside class="ai-card">
+                <div class="ai-icon">
+
+                    ✦
+                </div>
+                <h3>
+
+                    Powered by AI
+                </h3>
+                <p>
+
+                    SolveX will automatically analyze your complaint
+
+                    after submission to help speed up the resolution process.
+                </p>
+
+                <div class="ai-feature">
+                    <div class="feature-dot"></div>
+                    <div>
+                        <strong>
+
+                            Automatic Classification
+                        </strong>
+                        <span>
+
+                            Identifies the most relevant complaint category.
+                        </span>
+                    </div>
+                </div>
+
+                <div class="ai-feature">
+                    <div class="feature-dot"></div>
+                    <div>
+                        <strong>
+
+                            Sentiment Analysis
+                        </strong>
+                        <span>
+
+                            Detects whether the complaint is positive, neutral, or negative.
+                        </span>
+                    </div>
+                </div>
+
+                <div class="ai-feature">
+                    <div class="feature-dot"></div>
+                    <div>
+                        <strong>
+
+                            Priority Detection
+                        </strong>
+                        <span>
+
+                            Helps identify complaints that may require urgent attention.
+                        </span>
+                    </div>
+                </div>
+
+                <div class="ai-feature">
+                    <div class="feature-dot"></div>
+                    <div>
+                        <strong>
+
+                            Smart Routing
+                        </strong>
+                        <span>
+
+                            Helps direct the complaint to the appropriate department.
+                        </span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script>
+
+        /* ---------- CHARACTER COUNTER ---------- */
+
+        const description =
+
+            document.getElementById("description");
+
+        const counter =
+
+            document.getElementById("counter");
+
+
+        description.addEventListener(
+
+            "input",
+
+            function () {
+
+                counter.textContent =
+
+                    this.value.length + " / 1000";
+
+            }
+
+        );
+
+
+        /* ---------- SUBMIT BUTTON ---------- */
+
+        const form =
+
+            document.getElementById("complaintForm");
+
+        const submitButton =
+
+            document.getElementById("submitButton");
+
+
+        form.addEventListener(
+
+            "submit",
+
+            function () {
+
+                submitButton.disabled = true;
+
+                submitButton.textContent =
+
+                    "Submitting Complaint...";
+
+            }
+
+        );
+    </script>
+</body>
+</html>
+

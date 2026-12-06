@@ -1,0 +1,869 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Insights | SolveX</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+        
+
+        body {
+            background: #070B14;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* =========================
+   SIDEBAR
+========================= */
+
+        .sidebar {
+            width: 255px;
+            background: #0A0F1C;
+            border-right: 1px solid rgba(255,255,255,0.07);
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            padding: 0 15px;
+            margin-bottom: 42px;
+        }
+
+            .logo span {
+                color: #2583FF;
+            }
+
+        .menu-title {
+            color: #667085;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 15px;
+            margin-bottom: 12px;
+        }
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+            .nav a {
+                text-decoration: none;
+                color: #8E99AB;
+                padding: 11px 15px;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                gap: 13px;
+                font-size: 14px;
+                transition: 0.25s;
+            }
+
+                .nav a:hover {
+                    background: rgba(37,131,255,0.08);
+                    color: white;
+                }
+
+                .nav a.active {
+                    background: linear-gradient( 90deg, rgba(37,131,255,0.18), rgba(37,131,255,0.04) );
+                    color: white;
+                    border-left: 3px solid #2583FF;
+                }
+
+        .icon {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .account-menu {
+            margin-top: 22px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .user-mini {
+            border-top: 1px solid rgba(255,255,255,0.07);
+            padding-top: 18px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2583FF, #163A8A);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .user-info {
+            overflow: hidden;
+        }
+
+            .user-info strong {
+                display: block;
+                font-size: 13px;
+            }
+
+            .user-info small {
+                color: #667085;
+                font-size: 11px;
+            }
+        /* =========================
+           MAIN
+        ========================= */
+
+        .main {
+            margin-left: 255px;
+            padding: 32px 42px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+            .topbar h1 {
+                font-size: 25px;
+                font-weight: 700;
+            }
+
+            .topbar p {
+                margin-top: 7px;
+                color: #69758A;
+                font-size: 13px;
+            }
+
+        .user {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1677FF, #245BFF);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient( 135deg, rgba(22,119,255,0.12), rgba(255,255,255,0.025) );
+            border: 1px solid rgba(22,119,255,0.18);
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 25px;
+        }
+
+            .hero::after {
+                content: "";
+                position: absolute;
+                width: 250px;
+                height: 250px;
+                right: -80px;
+                top: -100px;
+                background: #1677FF;
+                opacity: 0.08;
+                filter: blur(70px);
+                border-radius: 50%;
+            }
+
+        .ai-label {
+            color: #1677FF;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .hero h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #8994A8;
+            max-width: 650px;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* =========================
+           STAT CARDS
+        ========================= */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: #0C1220;
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 16px;
+            padding: 22px;
+        }
+
+        .stat-title {
+            color: #69758A;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .stat-sub {
+            margin-top: 7px;
+            color: #8994A8;
+            font-size: 11px;
+        }
+
+        /* =========================
+           GRID
+        ========================= */
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: #0C1220;
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 18px;
+            padding: 25px;
+        }
+
+            .card h3 {
+                font-size: 17px;
+                margin-bottom: 6px;
+            }
+
+        .card-description {
+            color: #69758A;
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        /* =========================
+           CATEGORY
+        ========================= */
+
+        .data-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+            .data-row:last-child {
+                border-bottom: none;
+            }
+
+        .data-name {
+            color: #C8D0DD;
+            font-size: 13px;
+        }
+
+        .data-value {
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .bar-container {
+            flex: 1;
+            height: 6px;
+            background: #171E2D;
+            border-radius: 20px;
+            margin: 0 18px;
+            overflow: hidden;
+        }
+
+        .bar {
+            height: 100%;
+            background: #1677FF;
+            border-radius: 20px;
+        }
+
+        /* =========================
+           SENTIMENT
+        ========================= */
+
+        .sentiment-box {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .sentiment {
+            background: #101725;
+            border-radius: 12px;
+            padding: 20px 10px;
+            text-align: center;
+        }
+
+        .sentiment-number {
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .sentiment-label {
+            color: #8994A8;
+            font-size: 11px;
+        }
+
+        /* =========================
+           PRIORITY
+        ========================= */
+
+        .priority-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .priority-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #101725;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .priority-name {
+            font-size: 13px;
+            color: #C8D0DD;
+        }
+
+        .priority-number {
+            font-weight: 700;
+        }
+
+        /* =========================
+           AI INSIGHT BOX
+        ========================= */
+
+        .insight-box {
+            margin-top: 20px;
+            background: rgba(22,119,255,0.07);
+            border: 1px solid rgba(22,119,255,0.15);
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .insight-title {
+            color: #1677FF;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .insight-text {
+            color: #C8D0DD;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1000px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                margin-left: 210px;
+                padding: 25px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .sentiment-box {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            Solve<span>X</span>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="nav">
+
+            <a href="/customer/dashboard">
+                <div class="icon">⌂</div>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/customer/complaint/new">
+                <div class="icon">＋</div>
+                <span>New Complaint</span>
+            </a>
+
+            <a href="/customer/complaints">
+                <div class="icon">▣</div>
+                <span>My Complaints</span>
+            </a>
+
+            <a href="/customer/ai-insights" class="active">
+                <div class="icon">✦</div>
+                <span>AI Insights</span>
+            </a>
+
+            <a href="/customer/notifications">
+                <div class="icon">♢</div>
+                <span>Notifications</span>
+            </a>
+
+        </nav>
+
+        <div class="account-menu">
+
+            <div class="menu-title">ACCOUNT</div>
+
+            <nav class="nav">
+
+                <a href="/customer/profile">
+                    <div class="icon">◎</div>
+                    <span>Profile</span>
+                </a>
+
+                <a href="/customer/settings">
+                    <div class="icon">⚙</div>
+                    <span>Settings</span>
+                </a>
+
+                <a href="/logout">
+                    <div class="icon">↪</div>
+                    <span>Logout</span>
+                </a>
+
+            </nav>
+
+        </div>
+
+        
+    </aside>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================= -->
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <div>
+                <h1>AI Insights</h1>
+                <p>Understand your complaints through AI-powered analysis.</p>
+            </div>
+
+            <div class="user">
+                {{ session.get("user_name", "C")[0]|upper }}
+            </div>
+
+        </div>
+
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="ai-label">
+                AI Complaint Intelligence
+            </div>
+
+            <h2>Your Complaint Insights</h2>
+
+            <p>
+                SolveX analyzes your complaints using AI and NLP to identify
+                categories, sentiment, and priority levels.
+            </p>
+
+        </section>
+
+
+        <!-- STATS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <div class="stat-title">
+                    TOTAL COMPLAINTS
+                </div>
+
+                <div class="stat-number">
+                    {{ total_complaints }}
+                </div>
+
+                <div class="stat-sub">
+                    Complaints analyzed by SolveX
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-title">
+                    CATEGORIES
+                </div>
+
+                <div class="stat-number">
+                    {{ categories|length }}
+                </div>
+
+                <div class="stat-sub">
+                    Complaint categories detected
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-title">
+                    SENTIMENT TYPES
+                </div>
+
+                <div class="stat-number">
+                    {{ sentiments|length }}
+                </div>
+
+                <div class="stat-sub">
+                    Customer emotions detected
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-title">
+                    PRIORITY LEVELS
+                </div>
+
+                <div class="stat-number">
+                    {{ priorities|length }}
+                </div>
+
+                <div class="stat-sub">
+                    Priority levels identified
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DATA GRID -->
+
+        <section class="grid">
+
+
+            <!-- CATEGORIES -->
+
+            <div class="card">
+
+                <h3>Complaint Categories</h3>
+
+                <p class="card-description">
+                    AI classification of your complaints.
+                </p>
+
+                {% if categories %}
+
+                {% for item in categories %}
+
+                <div class="data-row">
+
+                    <div class="data-name">
+                        {{ item.category or "Unknown" }}
+                    </div>
+
+                    <div class="bar-container">
+
+                        <div class="bar"
+                             style="width:
+                                {{ (item.total / total_complaints * 100)
+                                if total_complaints > 0 else 0 }}%;">
+                        </div>
+
+                    </div>
+
+                    <div class="data-value">
+                        {{ item.total }}
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+                {% else %}
+
+                <p style="color:#69758A; font-size:13px;">
+                    No complaint data available yet.
+                </p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- SENTIMENT -->
+
+            <div class="card">
+
+                <h3>Sentiment Analysis</h3>
+
+                <p class="card-description">
+                    AI analysis of the emotional tone in your complaints.
+                </p>
+
+                <div class="sentiment-box">
+
+                    {% for item in sentiments %}
+
+                    <div class="sentiment">
+
+                        <div class="sentiment-number">
+                            {{ item.total }}
+                        </div>
+
+                        <div class="sentiment-label">
+                            {{ item.sentiment or "Unknown" }}
+                        </div>
+
+                    </div>
+
+                    {% else %}
+
+                    <div class="sentiment">
+
+                        <div class="sentiment-number">
+                            0
+                        </div>
+
+                        <div class="sentiment-label">
+                            No Data
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <div class="insight-box">
+
+                    <div class="insight-title">
+                        AI Insight
+                    </div>
+
+                    <div class="insight-text">
+
+                        SolveX analyzes the sentiment of each complaint
+                        to help understand whether the customer is
+                        Positive, Neutral, or Negative.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRIORITY -->
+
+            <div class="card">
+
+                <h3>Priority Analysis</h3>
+
+                <p class="card-description">
+                    AI-assisted detection of complaint urgency.
+                </p>
+
+                <div class="priority-list">
+
+                    {% for item in priorities %}
+
+                    <div class="priority-item">
+
+                        <div class="priority-name">
+                            {{ item.priority or "Unknown" }}
+                        </div>
+
+                        <div class="priority-number">
+                            {{ item.total }}
+                        </div>
+
+                    </div>
+
+                    {% else %}
+
+                    <div class="priority-item">
+
+                        <div class="priority-name">
+                            No priority data
+                        </div>
+
+                        <div class="priority-number">
+                            0
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <!-- HOW AI WORKS -->
+
+            <div class="card">
+
+                <h3>How SolveX AI Works</h3>
+
+                <p class="card-description">
+                    The AI pipeline used when a complaint is submitted.
+                </p>
+
+                <div class="data-row">
+
+                    <div class="data-name">
+                        01 — Complaint Submitted
+                    </div>
+
+                </div>
+
+                <div class="data-row">
+
+                    <div class="data-name">
+                        02 — Text Processing
+                    </div>
+
+                </div>
+
+                <div class="data-row">
+
+                    <div class="data-name">
+                        03 — Category Classification
+                    </div>
+
+                </div>
+
+                <div class="data-row">
+
+                    <div class="data-name">
+                        04 — Sentiment Analysis
+                    </div>
+
+                </div>
+
+                <div class="data-row">
+
+                    <div class="data-name">
+                        05 — Priority Detection
+                    </div>
+
+                </div>
+
+                <div class="insight-box">
+
+                    <div class="insight-title">
+                        SolveX Intelligence
+                    </div>
+
+                    <div class="insight-text">
+
+                        AI helps organize complaints automatically,
+                        allowing customer service teams to understand
+                        problems faster and prioritize important cases.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

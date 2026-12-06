@@ -1,0 +1,734 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Complaints | SolveX</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #070B14;
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            width: 255px;
+            background: #0A0F1C;
+            border-right: 1px solid rgba(255,255,255,0.07);
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            padding: 0 15px;
+            margin-bottom: 42px;
+        }
+
+            .logo span {
+                color: #2583FF;
+            }
+
+        .menu-title {
+            color: #667085;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 15px;
+            margin-bottom: 12px;
+        }
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+            .nav a {
+                text-decoration: none;
+                color: #8E99AB;
+                padding: 11px 15px;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                gap: 13px;
+                font-size: 14px;
+                transition: .25s;
+            }
+
+                .nav a:hover {
+                    background: rgba(37,131,255,0.08);
+                    color: white;
+                }
+
+                .nav a.active {
+                    background: linear-gradient( 90deg, rgba(37,131,255,0.18), rgba(37,131,255,0.04) );
+                    color: white;
+                    border-left: 3px solid #2583FF;
+                }
+
+        .icon {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .account-menu {
+            margin-top: 22px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .user-mini {
+            border-top: 1px solid rgba(255,255,255,0.07);
+            padding-top: 18px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+            .user-mini .avatar {
+                width: 38px;
+                height: 38px;
+                border-radius: 50%;
+                background: linear-gradient(135deg,#2583FF,#163A8A);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 700;
+                font-size: 13px;
+            }
+
+        .user-info {
+            overflow: hidden;
+        }
+
+            .user-info strong {
+                display: block;
+                font-size: 13px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .user-info small {
+                color: #667085;
+                font-size: 11px;
+            }
+
+        /* ================= MAIN ================= */
+
+        .main {
+            margin-left: 255px;
+            min-height: 100vh;
+            padding: 30px 40px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .page-subtitle {
+            color: #737F92;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #DDE3ED;
+            font-size: 13px;
+        }
+
+            .profile .avatar {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #2583FF, #163A8A);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-weight: 700;
+            }
+
+        /* ================= FILTERS ================= */
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .filter-btn {
+            background: #0B111E;
+            color: #8D98AA;
+            border: 1px solid rgba(255,255,255,0.07);
+            padding: 9px 17px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: .25s;
+        }
+
+            .filter-btn:hover,
+            .filter-btn.active {
+                background: rgba(37,131,255,0.12);
+                color: white;
+                border-color: rgba(37,131,255,0.25);
+            }
+
+        /* ================= COMPLAINT CARD ================= */
+
+        .card {
+            background: #0B111E;
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 17px 20px;
+            color: #687386;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        td {
+            padding: 18px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.045);
+            font-size: 13px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .id {
+            color: #55A1FF;
+            font-weight: 600;
+        }
+
+        .complaint-name {
+            color: #E8EDF5;
+            font-weight: 600;
+        }
+
+        .date {
+            color: #788497;
+            font-size: 12px;
+        }
+
+        /* ================= BADGES ================= */
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .priority-normal {
+            background: rgba(255,255,255,0.06);
+            color: #AAB5C5;
+        }
+
+        .priority-high {
+            background: rgba(255,174,0,0.1);
+            color: #FFC44D;
+        }
+
+        .priority-urgent {
+            background: rgba(255,80,80,0.1);
+            color: #FF7474;
+        }
+
+        .status-pending {
+            background: rgba(255,174,0,0.1);
+            color: #FFC44D;
+        }
+
+        .status-progress {
+            background: rgba(37,131,255,0.12);
+            color: #55A1FF;
+        }
+
+        .status-resolved {
+            background: rgba(52,211,153,0.1);
+            color: #62D89A;
+        }
+
+        /* ================= VIEW BUTTON ================= */
+
+        .view-btn {
+            text-decoration: none;
+            color: #55A1FF;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+            .view-btn:hover {
+                color: white;
+            }
+
+        /* ================= EMPTY ================= */
+
+        .empty {
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .empty-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .empty h3 {
+            margin-bottom: 8px;
+        }
+
+        .empty p {
+            color: #687386;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .new-btn {
+            display: inline-block;
+            background: #2583FF;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .25s;
+        }
+
+            .new-btn:hover {
+                background: #176FE0;
+            }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 850px) {
+
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                margin-left: 210px;
+                padding: 25px;
+            }
+
+            th,
+            td {
+                padding: 14px 10px;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .sidebar {
+                display: none;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .card {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 700px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            Solve<span>X</span>
+        </div>
+
+        <div class="menu-title">
+            MAIN MENU
+        </div>
+
+        <nav class="nav">
+
+            <a href="/customer/dashboard">
+                <div class="icon">⌂</div>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/customer/complaint/new">
+                <div class="icon">＋</div>
+                <span>New Complaint</span>
+            </a>
+
+            <a href="/customer/complaints" class="active">
+                <div class="icon">▣</div>
+                <span>My Complaints</span>
+            </a>
+
+            <!-- FIXED AI LINK -->
+            <a href="/customer/ai-insights">
+                <div class="icon">✦</div>
+                <span>AI Insights</span>
+            </a>
+
+            <a href="/customer/notifications">
+                <div class="icon">♢</div>
+                <span>Notifications</span>
+            </a>
+
+        </nav>
+
+
+        <div class="account-menu">
+
+            <div class="menu-title">
+                ACCOUNT
+            </div>
+
+            <nav class="nav">
+
+                <a href="/customer/profile">
+                    <div class="icon">◎</div>
+                    <span>Profile</span>
+                </a>
+
+                <a href="/customer/settings">
+                    <div class="icon">⚙</div>
+                    <span>Settings</span>
+                </a>
+
+                <a href="/logout">
+                    <div class="icon">↪</div>
+                    <span>Logout</span>
+                </a>
+
+            </nav>
+
+        </div>
+
+
+        
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <div>
+
+                <div class="page-title">
+                    My Complaints
+                </div>
+
+                <div class="page-subtitle">
+                    Track and manage all your submitted complaints
+                </div>
+
+            </div>
+
+
+            <div class="profile">
+
+                <span>
+                    {{ session.get("user_name", "Customer") }}
+                </span>
+
+                <div class="avatar">
+                    {{ session.get("user_name", "C")[0]|upper }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= FILTERS ================= -->
+
+        <div class="filters">
+
+            <button class="filter-btn active"
+                    onclick="filterComplaints('all', this)">
+                All
+            </button>
+
+            <button class="filter-btn"
+                    onclick="filterComplaints('Pending', this)">
+                Pending
+            </button>
+
+            <button class="filter-btn"
+                    onclick="filterComplaints('In Progress', this)">
+                In Progress
+            </button>
+
+            <button class="filter-btn"
+                    onclick="filterComplaints('Resolved', this)">
+                Resolved
+            </button>
+
+        </div>
+
+
+        <!-- ================= COMPLAINTS ================= -->
+
+        <div class="card">
+
+            {% if complaints %}
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Complaint</th>
+                        <th>Date</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="complaintsTable">
+
+                    {% for complaint in complaints %}
+
+                    <tr data-status="{{ complaint.status }}">
+
+                        <td>
+
+                            <span class="id">
+                                #{{ complaint.complaint_id }}
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <div class="complaint-name">
+                                {{ complaint.subject }}
+                            </div>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="date">
+
+                                {{
+ complaint.created_at.strftime('%b %d, %Y')
+                                   if complaint.created_at
+                                   else 'N/A'
+                                }}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            {% if complaint.ai_priority == "Urgent" %}
+
+                            <span class="badge priority-urgent">
+                                Urgent
+                            </span>
+
+                            {% elif complaint.ai_priority == "High" %}
+
+                            <span class="badge priority-high">
+                                High
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge priority-normal">
+                                {{ complaint.ai_priority or "Normal" }}
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+
+                            {% if complaint.status == "Resolved" %}
+
+                            <span class="badge status-resolved">
+                                Resolved
+                            </span>
+
+                            {% elif complaint.status == "In Progress" %}
+
+                            <span class="badge status-progress">
+                                In Progress
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge status-pending">
+                                {{ complaint.status or "Pending" }}
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+
+                            <a href="/customer/complaint/{{ complaint.complaint_id }}"
+                               class="view-btn">
+                                View →
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+
+            {% else %}
+
+            <div class="empty">
+
+                <div class="empty-icon">
+                    ◫
+                </div>
+
+                <h3>
+                    No Complaints Yet
+                </h3>
+
+                <p>
+                    You haven't submitted any complaints yet.
+                </p>
+
+                <a href="/customer/complaint/new"
+                   class="new-btn">
+                    + Submit Complaint
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= FILTER SCRIPT ================= -->
+
+    <script>
+
+        function filterComplaints(status, button) {
+
+            const rows =
+                document.querySelectorAll("#complaintsTable tr");
+
+            document
+                .querySelectorAll(".filter-btn")
+                .forEach(btn => {
+                    btn.classList.remove("active");
+                });
+
+            button.classList.add("active");
+
+            rows.forEach(row => {
+
+                const rowStatus =
+                    row.getAttribute("data-status");
+
+                if (
+                    status === "all" ||
+                    rowStatus === status
+                ) {
+
+                    row.style.display = "";
+
+                } else {
+
+                    row.style.display = "none";
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>

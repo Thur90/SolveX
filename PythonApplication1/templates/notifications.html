@@ -1,0 +1,827 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SolveX | Notifications</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #070B14;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* =========================
+   SIDEBAR
+========================= */
+
+        .sidebar {
+            width: 255px;
+            background: #0A0F1C;
+            border-right: 1px solid rgba(255,255,255,0.07);
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            padding: 0 15px;
+            margin-bottom: 42px;
+        }
+
+            .logo span {
+                color: #2583FF;
+            }
+
+        .menu-title {
+            color: #667085;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 15px;
+            margin-bottom: 12px;
+        }
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+            .nav a {
+                text-decoration: none;
+                color: #8E99AB;
+                padding: 11px 15px;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                gap: 13px;
+                font-size: 14px;
+                transition: 0.25s;
+            }
+
+                .nav a:hover {
+                    background: rgba(37,131,255,0.08);
+                    color: white;
+                }
+
+                .nav a.active {
+                    background: linear-gradient( 90deg, rgba(37,131,255,0.18), rgba(37,131,255,0.04) );
+                    color: white;
+                    border-left: 3px solid #2583FF;
+                }
+
+        .icon {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .account-menu {
+            margin-top: 22px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .user-mini {
+            border-top: 1px solid rgba(255,255,255,0.07);
+            padding-top: 18px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2583FF, #163A8A);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .user-info {
+            overflow: hidden;
+        }
+
+            .user-info strong {
+                display: block;
+                font-size: 13px;
+            }
+
+            .user-info small {
+                color: #667085;
+                font-size: 11px;
+            }
+
+        /* ================= MAIN ================= */
+
+        .main {
+            margin-left: 255px;
+            min-height: 100vh;
+            padding: 32px 42px;
+        }
+
+        /* ================= TOPBAR ================= */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 38px;
+        }
+
+        .page-title h1 {
+            font-size: 27px;
+            font-weight: 650;
+            margin-bottom: 6px;
+        }
+
+        .page-title p {
+            color: #737E90;
+            font-size: 14px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .top-notification {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.07);
+            background: #0C1421;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            position: relative;
+        }
+
+            .top-notification.unread::after {
+                content: "";
+                position: absolute;
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: #1677FF;
+                top: 9px;
+                right: 9px;
+                box-shadow: 0 0 10px #1677FF;
+            }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1677FF, #245BFF);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 0 22px rgba(22,119,255,0.25);
+        }
+
+        /* ================= HEADER ================= */
+
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+            .notification-header h2 {
+                font-size: 20px;
+                font-weight: 600;
+            }
+
+        .mark-read {
+            border: none;
+            background: transparent;
+            color: #1677FF;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+            .mark-read:hover {
+                text-decoration: underline;
+            }
+
+        /* ================= NOTIFICATION CARD ================= */
+
+        .notifications-container {
+            max-width: 950px;
+        }
+
+        .notification-card {
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            padding: 21px 22px;
+            margin-bottom: 12px;
+            background: #0C1421;
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 15px;
+            transition: 0.25s;
+            cursor: pointer;
+        }
+
+            .notification-card:hover {
+                transform: translateY(-2px);
+                border-color: rgba(22,119,255,0.25);
+                box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+            }
+
+            .notification-card.unread {
+                background: linear-gradient( 90deg, rgba(22,119,255,0.08), #0C1421 );
+                border-left: 3px solid #1677FF;
+            }
+
+        .notification-icon {
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+        }
+
+        .icon-blue {
+            background: rgba(22,119,255,0.12);
+            color: #3D8DFF;
+        }
+
+        .icon-orange {
+            background: rgba(255,166,0,0.10);
+            color: #FFB52E;
+        }
+
+        .icon-green {
+            background: rgba(42,201,131,0.10);
+            color: #35D995;
+        }
+
+        .icon-red {
+            background: rgba(255,76,76,0.10);
+            color: #FF6868;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+            .notification-content h3 {
+                font-size: 15px;
+                font-weight: 600;
+                margin-bottom: 6px;
+            }
+
+            .notification-content p {
+                color: #7E899A;
+                font-size: 13px;
+                line-height: 1.6;
+                max-width: 700px;
+            }
+
+            .notification-content strong {
+                color: #DCE2EC;
+                font-weight: 600;
+            }
+
+        .notification-time {
+            color: #596477;
+            font-size: 11px;
+            margin-top: 9px;
+        }
+
+        .unread-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #1677FF;
+            box-shadow: 0 0 10px rgba(22,119,255,0.7);
+            margin-top: 7px;
+        }
+
+        /* ================= EMPTY ================= */
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: #687386;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h3 {
+            color: #DCE2EC;
+            margin-bottom: 7px;
+            font-size: 18px;
+        }
+
+        .empty-state p {
+            font-size: 13px;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 850px) {
+
+            .sidebar {
+                width: 75px;
+                padding: 25px 10px;
+            }
+
+            .logo {
+                justify-content: center;
+                padding: 0;
+            }
+
+            .logo-text {
+                font-size: 20px;
+            }
+
+            .menu-title {
+                display: none;
+            }
+
+            .nav-item {
+                justify-content: center;
+                padding: 13px;
+            }
+
+                .nav-item span:not(.nav-icon) {
+                    display: none;
+                }
+
+            .badge {
+                margin-left: auto;
+                background: #2583FF;
+                color: white;
+                min-width: 22px;
+                height: 22px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 11px;
+                font-weight: 700;
+            }
+
+            .main {
+                margin-left: 75px;
+                padding: 25px 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .main {
+                padding: 22px 14px;
+            }
+
+            .topbar {
+                margin-bottom: 28px;
+            }
+
+            .page-title h1 {
+                font-size: 22px;
+            }
+
+            .page-title p {
+                font-size: 12px;
+            }
+
+            .notification-card {
+                padding: 17px;
+                gap: 12px;
+            }
+
+            .notification-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+
+            .notification-content h3 {
+                font-size: 14px;
+            }
+
+            .notification-content p {
+                font-size: 12px;
+            }
+
+            .avatar {
+                width: 38px;
+                height: 38px;
+            }
+
+            .top-notification {
+                width: 38px;
+                height: 38px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            Solve<span>X</span>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="nav">
+
+            <a href="/customer/dashboard">
+                <div class="icon">⌂</div>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/customer/complaint/new">
+                <div class="icon">＋</div>
+                <span>New Complaint</span>
+            </a>
+
+            <a href="/customer/complaints">
+                <div class="icon">▣</div>
+                <span>My Complaints</span>
+            </a>
+
+            <a href="/customer/ai-insights">
+                <div class="icon">✦</div>
+                <span>AI Insights</span>
+            </a>
+
+            <a href="/customer/notifications" class="active">
+                <div class="icon">♢</div>
+                <span>Notifications</span>
+
+                {% if unread_count > 0 %}
+                <span class="badge" id="notificationBadge">
+                    {{ unread_count }}
+                </span>
+                {% endif %}
+            </a>
+
+        </nav>
+
+        <div class="account-menu">
+
+            <div class="menu-title">ACCOUNT</div>
+
+            <nav class="nav">
+
+                <a href="/customer/profile">
+                    <div class="icon">◎</div>
+                    <span>Profile</span>
+                </a>
+
+                <a href="/customer/settings">
+                    <div class="icon">⚙</div>
+                    <span>Settings</span>
+                </a>
+
+                <a href="/logout">
+                    <div class="icon">↪</div>
+                    <span>Logout</span>
+                </a>
+
+            </nav>
+
+        </div>
+
+        
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <div class="page-title">
+
+                <h1>
+                    Notifications
+                </h1>
+
+                <p>
+                    Stay updated with your complaint activity.
+                </p>
+
+            </div>
+
+            <div class="top-actions">
+
+                <div class="top-notification {% if unread_count > 0 %}unread{% endif %}">
+                    🔔
+                </div>
+
+                <div class="avatar">
+                    {{ session.get("user_name", "U")[0] | upper }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- NOTIFICATION HEADER -->
+
+        <div class="notification-header">
+
+            <h2>
+                Recent Notifications
+            </h2>
+
+            {% if unread_count > 0 %}
+
+            <button class="mark-read" onclick="markAllRead()">
+                Mark all as read
+            </button>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ================= REAL NOTIFICATIONS ================= -->
+
+        <div class="notifications-container" id="notificationsContainer">
+
+            {% for notification in notifications %}
+
+            <div class="notification-card {% if not notification.is_read %}unread{% endif %}"
+                 data-id="{{ notification.id }}"
+                 onclick="markAsRead(this, {{ notification.id }})">
+
+                <!-- ICON -->
+
+                <div class="notification-icon
+                    {% if notification.type == 'success' %}
+                        icon-green
+                    {% elif notification.type == 'warning' %}
+                        icon-orange
+                    {% elif notification.type == 'danger' %}
+                        icon-red
+                    {% else %}
+                        icon-blue
+                    {% endif %}
+                ">
+
+                    {% if notification.type == 'success' %}
+                    ✓
+                    {% elif notification.type == 'warning' %}
+                    !
+                    {% elif notification.type == 'danger' %}
+                    !
+                    {% else %}
+                    ✦
+                    {% endif %}
+
+                </div>
+
+
+                <!-- CONTENT -->
+
+                <div class="notification-content">
+
+                    <h3>
+                        {{ notification.title }}
+                    </h3>
+
+                    <p>
+                        {{ notification.message }}
+                    </p>
+
+                    <div class="notification-time">
+
+                        {{ notification.created_at.strftime('%b %d, %Y • %I:%M %p') }}
+
+                    </div>
+
+                </div>
+
+
+                <!-- UNREAD DOT -->
+                {% if not notification.is_read %}
+
+                <div class="unread-dot"></div>
+
+                {% endif %}
+
+            </div>
+
+            {% else %}
+
+            <!-- EMPTY STATE -->
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    🔔
+                </div>
+
+                <h3>
+                    You're all caught up
+                </h3>
+
+                <p>
+                    There are no notifications yet.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        /* =========================================
+           MARK ONE NOTIFICATION AS READ
+        ========================================= */
+
+        function markAsRead(card, notificationId) {
+
+            if (!card.classList.contains("unread")) {
+                return;
+            }
+
+            fetch("/customer/notifications/read/" + notificationId, {
+                method: "POST"
+            })
+                .then(response => {
+
+                    if (!response.ok) {
+                        throw new Error("Failed to mark notification as read");
+                    }
+
+                    card.classList.remove("unread");
+
+                    const dot = card.querySelector(".unread-dot");
+
+                    if (dot) {
+                        dot.remove();
+                    }
+
+                    updateBadge();
+
+                })
+                .catch(error => {
+
+                    console.error(error);
+
+                });
+
+        }
+
+
+        /* =========================================
+           MARK ALL AS READ
+        ========================================= */
+
+        function markAllRead() {
+
+            fetch("/customer/notifications/read-all", {
+                method: "POST"
+            })
+                .then(response => {
+
+                    if (!response.ok) {
+                        throw new Error("Failed to mark notifications as read");
+                    }
+
+                    const notifications =
+                        document.querySelectorAll(".notification-card");
+
+                    notifications.forEach(notification => {
+
+                        notification.classList.remove("unread");
+
+                        const dot =
+                            notification.querySelector(".unread-dot");
+
+                        if (dot) {
+                            dot.remove();
+                        }
+
+                    });
+
+                    updateBadge();
+
+                })
+                .catch(error => {
+
+                    console.error(error);
+
+                });
+
+        }
+
+
+        /* =========================================
+           UPDATE NOTIFICATION BADGE
+        ========================================= */
+
+        function updateBadge() {
+
+            const unread =
+                document.querySelectorAll(
+                    ".notification-card.unread"
+                ).length;
+
+            const badge =
+                document.getElementById("notificationBadge");
+
+            const topNotification =
+                document.querySelector(".top-notification");
+
+            if (badge) {
+
+                if (unread > 0) {
+
+                    badge.innerText = unread;
+                    badge.style.display = "flex";
+
+                } else {
+
+                    badge.style.display = "none";
+
+                }
+
+            }
+
+            if (topNotification) {
+
+                if (unread > 0) {
+                    topNotification.classList.add("unread");
+                } else {
+                    topNotification.classList.remove("unread");
+                }
+
+            }
+
+            const markButton =
+                document.querySelector(".mark-read");
+
+            if (markButton && unread === 0) {
+                markButton.style.display = "none";
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

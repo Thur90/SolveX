@@ -1,0 +1,867 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Settings | SolveX</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        :root {
+            --bg: #070B14;
+            --sidebar: #0A0F1C;
+            --card: #0D1421;
+            --blue: #2583FF;
+            --muted: #8993A5;
+            --border: rgba(255,255,255,.07);
+            --danger: #FF6678;
+            --success: #49C28A;
+            --warning: #F2B84B;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg);
+            color: #fff;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 255px;
+            height: 100vh;
+            background: var(--sidebar);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .sidebar-content {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 28px 18px 15px;
+            scrollbar-width: thin;
+            scrollbar-color: #253146 transparent;
+        }
+
+        .logo {
+            padding: 0 15px;
+            margin-bottom: 42px;
+        }
+
+            .logo h1 {
+                font-size: 27px;
+                font-weight: 800;
+                letter-spacing: -1px;
+            }
+
+            .logo .solve {
+                color: white;
+            }
+
+            .logo .x {
+                color: var(--blue);
+            }
+
+            .logo p {
+                color: #667085;
+                font-size: 10px;
+                letter-spacing: 1.5px;
+                margin-top: 6px;
+            }
+
+        .menu-title {
+            color: #667085;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 0 15px;
+            margin: 20px 0 12px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 11px 15px;
+            margin-bottom: 4px;
+            border-radius: 12px;
+            color: #8E99AB;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .25s;
+            border-left: 3px solid transparent;
+        }
+
+            .menu-item:hover {
+                background: rgba(37,131,255,.08);
+                color: white;
+            }
+
+            .menu-item.active {
+                background: linear-gradient( 90deg, rgba(37,131,255,.18), rgba(37,131,255,.04) );
+                color: white;
+                border-left: 3px solid var(--blue);
+            }
+
+        .icon {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-footer {
+            flex-shrink: 0;
+            padding: 12px 18px 18px;
+            background: var(--sidebar);
+            border-top: 1px solid var(--border);
+        }
+
+        .logout-item {
+            margin-bottom: 0;
+            color: var(--danger);
+            border: 1px solid rgba(255,102,120,.15);
+            background: rgba(255,102,120,.05);
+        }
+
+            .logout-item:hover {
+                background: rgba(255,102,120,.12);
+                color: #FF8C99;
+            }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 255px;
+            min-height: 100vh;
+            padding: 30px 38px 50px;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .topbar-left h2 {
+            font-size: 27px;
+            font-weight: 700;
+            letter-spacing: -.6px;
+        }
+
+        .topbar-left p {
+            color: #7D8799;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* NOTIFICATIONS */
+
+        .notification {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: #C5D0DF;
+            text-decoration: none;
+            font-size: 20px;
+            transition: .2s;
+        }
+
+            .notification:hover {
+                border-color: rgba(37,131,255,.4);
+                color: white;
+            }
+
+        .notification-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 7px;
+            height: 7px;
+            background: var(--blue);
+            border-radius: 50%;
+        }
+
+        /* EMPLOYEE PROFILE HOVER */
+
+        .employee-profile-wrapper {
+            position: relative;
+            z-index: 200;
+        }
+
+        .employee-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+            .employee-profile:hover,
+            .employee-profile:focus-visible {
+                background: rgba(37,131,255,.08);
+            }
+
+        .employee-avatar,
+        .hover-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg,#2583FF,#18336F);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .employee-info strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .employee-info span {
+            display: block;
+            color: #667085;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .profile-hover-card {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            width: 280px;
+            background: var(--card);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 15px 40px rgba(0,0,0,.45);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: .25s ease;
+            pointer-events: none;
+        }
+
+            .profile-hover-card::before {
+                content: "";
+                position: absolute;
+                top: -10px;
+                left: 0;
+                right: 0;
+                height: 12px;
+            }
+
+        .employee-profile-wrapper:hover .profile-hover-card,
+        .employee-profile-wrapper:focus-within .profile-hover-card {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .hover-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+            .hover-card-header strong {
+                display: block;
+                font-size: 14px;
+                margin-bottom: 3px;
+            }
+
+            .hover-card-header p {
+                color: #667085;
+                font-size: 10px;
+            }
+
+        .hover-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 15px 0;
+        }
+
+        .hover-detail {
+            margin-bottom: 12px;
+        }
+
+            .hover-detail small {
+                display: block;
+                color: #667085;
+                font-size: 10px;
+                text-transform: uppercase;
+                letter-spacing: .8px;
+                margin-bottom: 4px;
+            }
+
+            .hover-detail p {
+                color: #E6EAF0;
+                font-size: 12px;
+                overflow-wrap: anywhere;
+            }
+
+        .hover-profile-link {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            background: rgba(37,131,255,.12);
+            border: 1px solid rgba(37,131,255,.2);
+            padding: 10px;
+            border-radius: 9px;
+            font-size: 11px;
+            transition: .2s;
+        }
+
+            .hover-profile-link:hover {
+                background: var(--blue);
+            }
+
+        /* SETTINGS CONTENT */
+
+        .settings-container {
+            max-width: 1000px;
+        }
+
+        .settings-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .settings-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 30px 32px;
+            background: radial-gradient( circle at 90% 15%, rgba(37,131,255,.15), transparent 38% ), linear-gradient(135deg,#101827,#0B111D);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .settings-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 15px;
+            background: rgba(37,131,255,.12);
+            border: 1px solid rgba(37,131,255,.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #79B0FF;
+            font-size: 25px;
+            flex-shrink: 0;
+        }
+
+        .settings-header h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .settings-header p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .settings-body {
+            padding: 32px;
+        }
+
+        .section-heading {
+            margin-bottom: 25px;
+        }
+
+            .section-heading h3 {
+                font-size: 17px;
+                margin-bottom: 8px;
+            }
+
+            .section-heading p {
+                color: var(--muted);
+                font-size: 12px;
+            }
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+            .form-group label {
+                display: block;
+                color: #9CA8BA;
+                font-size: 11px;
+                font-weight: 600;
+                letter-spacing: .5px;
+                margin-bottom: 10px;
+            }
+
+            .form-group input {
+                width: 100%;
+                padding: 14px 15px;
+                background: #0A0F1C;
+                border: 1px solid rgba(255,255,255,.09);
+                border-radius: 10px;
+                color: white;
+                font-size: 13px;
+                outline: none;
+                transition: .2s;
+            }
+
+                .form-group input:focus {
+                    border-color: rgba(37,131,255,.55);
+                    box-shadow: 0 0 0 3px rgba(37,131,255,.08);
+                }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        .save-btn {
+            padding: 12px 22px;
+            border: 1px solid rgba(37,131,255,.3);
+            border-radius: 10px;
+            background: var(--blue);
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+            .save-btn:hover {
+                background: #176FEA;
+            }
+
+        /* FEEDBACK MESSAGES */
+
+        .message {
+            padding: 13px 15px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+            .message.success {
+                background: rgba(73,194,138,.08);
+                border: 1px solid rgba(73,194,138,.2);
+                color: var(--success);
+            }
+
+            .message.error {
+                background: rgba(255,102,120,.08);
+                border: 1px solid rgba(255,102,120,.2);
+                color: var(--danger);
+            }
+
+        /* SECURITY NOTE */
+
+        .security-box {
+            margin-top: 30px;
+            padding: 19px;
+            background: #0A0F1C;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+            .security-box h4 {
+                font-size: 13px;
+                margin-bottom: 9px;
+            }
+
+            .security-box p {
+                color: var(--muted);
+                font-size: 12px;
+                line-height: 1.7;
+            }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+            .sidebar {
+                width: 70px;
+            }
+
+            .sidebar-content {
+                padding: 20px 8px;
+            }
+
+            .sidebar-footer {
+                padding: 10px 8px;
+            }
+
+            .logo {
+                text-align: center;
+                padding: 0;
+                margin-bottom: 30px;
+            }
+
+                .logo h1 {
+                    font-size: 0;
+                }
+
+                    .logo h1::after {
+                        content: "X";
+                        font-size: 22px;
+                        color: var(--blue);
+                    }
+
+                .logo p,
+                .menu-title,
+                .menu-item span:not(.icon) {
+                    display: none;
+                }
+
+            .menu-item {
+                justify-content: center;
+                padding: 13px 5px;
+            }
+
+            .main {
+                margin-left: 70px;
+                padding: 22px;
+            }
+
+            .employee-info {
+                display: none;
+            }
+
+            .profile-hover-card {
+                width: min(280px,calc(100vw - 90px));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .topbar {
+                flex-wrap: wrap;
+            }
+
+            .topbar-left h2 {
+                font-size: 21px;
+            }
+
+            .settings-header {
+                padding: 24px;
+            }
+
+            .settings-body {
+                padding: 24px;
+            }
+
+            .form-actions {
+                display: block;
+            }
+
+            .save-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-content">
+
+            <div class="logo">
+                <h1>
+                    <span class="solve">Solve</span><span class="x">X</span>
+                </h1>
+                <p>EMPLOYEE WORKSPACE</p>
+            </div>
+
+            <div class="menu-title">Main Menu</div>
+
+            <a href="/employee/dashboard"
+               class="menu-item">
+                <span class="icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/employee/dashboard#complaints"
+               class="menu-item">
+                <span class="icon">☰</span>
+                <span>Complaint Queue</span>
+            </a>
+
+            <a href="{{ url_for('employee_urgent_complaints') }}"
+               class="menu-item">
+                <span class="icon">⚠</span>
+                <span>Urgent Complaints</span>
+            </a>
+
+            <a href="{{ url_for('employee_ai_insights') }}"
+               class="menu-item">
+                <span class="icon">◉</span>
+                <span>AI Insights</span>
+            </a>
+
+            <a href="/employee/notifications"
+               class="menu-item">
+                <span class="icon">◌</span>
+                <span>Notifications</span>
+            </a>
+
+            <div class="menu-title">Account</div>
+
+            <a href="{{ url_for('employee_profile') }}"
+               class="menu-item">
+                <span class="icon">♙</span>
+                <span>Profile</span>
+            </a>
+
+            <a href="{{ url_for('employee_settings') }}"
+               class="menu-item active">
+                <span class="icon">⚙</span>
+                <span>Settings</span>
+            </a>
+
+        </div>
+
+        <!-- LOGOUT -->
+
+        <div class="sidebar-footer">
+
+            <a href="/logout"
+               class="menu-item logout-item">
+                <span class="icon">↪</span>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <div class="topbar-left">
+                <h2>Settings</h2>
+                <p>Manage your account security</p>
+            </div>
+
+            <div class="topbar-actions">
+
+                <a href="/employee/notifications"
+                   class="notification"
+                   aria-label="Notifications">
+                    ◌
+                    <span class="notification-badge"></span>
+                </a>
+
+                {% set employee_name = session.get('user_name', 'Employee') %}
+
+                <div class="employee-profile-wrapper">
+
+                    <div class="employee-profile"
+                         tabindex="0"
+                         aria-label="Employee profile information">
+
+                        <div class="employee-avatar">
+                            {{ employee_name[0] | upper }}
+                        </div>
+
+                        <div class="employee-info">
+                            <strong>{{ employee_name }}</strong>
+                            <span>Customer Service</span>
+                        </div>
+
+                    </div>
+
+                    <div class="profile-hover-card">
+
+                        <div class="hover-card-header">
+
+                            <div class="hover-avatar">
+                                {{ employee_name[0] | upper }}
+                            </div>
+
+                            <div>
+                                <strong>{{ employee_name }}</strong>
+                                <p>Customer Service Employee</p>
+                            </div>
+
+                        </div>
+
+                        <div class="hover-divider"></div>
+
+                        <div class="hover-detail">
+                            <small>Account Role</small>
+                            <p>Employee</p>
+                        </div>
+
+                        <div class="hover-detail">
+                            <small>Workspace</small>
+                            <p>SolveX Customer Support</p>
+                        </div>
+
+                        <a href="{{ url_for('employee_profile') }}"
+                           class="hover-profile-link">
+                            View Profile →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SETTINGS CONTENT -->
+
+        <div class="settings-container">
+
+            <section class="settings-card">
+
+                <div class="settings-header">
+
+                    <div class="settings-icon">⚙</div>
+
+                    <div>
+                        <h3>Account Security</h3>
+                        <p>
+                            Update your password to keep your account secure.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="settings-body">
+
+                    <div class="section-heading">
+                        <h3>Change Password</h3>
+                        <p>
+                            Enter your current password and choose a new password.
+                        </p>
+                    </div>
+
+                    {% if message %}
+                    <div class="message success">
+                        {{ message }}
+                    </div>
+                    {% endif %}
+
+                    {% if error %}
+                    <div class="message error">
+                        {{ error }}
+                    </div>
+                    {% endif %}
+
+                    <form method="POST"
+                          action="{{ url_for('employee_settings') }}">
+
+                        <div class="form-group">
+                            <label for="current_password">
+                                CURRENT PASSWORD
+                            </label>
+
+                            <input type="password"
+                                   id="current_password"
+                                   name="current_password"
+                                   placeholder="Enter current password"
+                                   autocomplete="current-password"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="new_password">
+                                NEW PASSWORD
+                            </label>
+
+                            <input type="password"
+                                   id="new_password"
+                                   name="new_password"
+                                   placeholder="Enter new password"
+                                   autocomplete="new-password"
+                                   minlength="6"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirm_password">
+                                CONFIRM NEW PASSWORD
+                            </label>
+
+                            <input type="password"
+                                   id="confirm_password"
+                                   name="confirm_password"
+                                   placeholder="Confirm new password"
+                                   autocomplete="new-password"
+                                   minlength="6"
+                                   required>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="save-btn">
+                                Change Password
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <div class="security-box">
+                        <h4>Password Security</h4>
+                        <p>
+                            Your new password must contain at least 6 characters.
+                            Do not share your password with other users.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

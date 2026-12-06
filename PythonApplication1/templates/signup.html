@@ -1,0 +1,371 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | SolveX</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #070B14;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+            /* Background glow */
+            body::before {
+                content: "";
+                position: fixed;
+                width: 500px;
+                height: 500px;
+                background: #1677FF;
+                filter: blur(180px);
+                opacity: 0.12;
+                top: -180px;
+                right: -150px;
+                border-radius: 50%;
+            }
+
+            body::after {
+                content: "";
+                position: fixed;
+                width: 400px;
+                height: 400px;
+                background: #245BFF;
+                filter: blur(180px);
+                opacity: 0.08;
+                bottom: -150px;
+                left: -120px;
+                border-radius: 50%;
+            }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 2;
+        }
+        /* Logo */
+        .logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+            .logo h1 {
+                font-size: 36px;
+                font-weight: 700;
+                letter-spacing: -1px;
+            }
+
+            .logo .solve {
+                color: white;
+            }
+
+            .logo .x {
+                color: #3D8BFF;
+            }
+
+            .logo p {
+                color: #8993A4;
+                font-size: 13px;
+                margin-top: 5px;
+                letter-spacing: 1px;
+            }
+        /* Card */
+        .card {
+            background: rgba(17, 23, 36, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 38px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45), 0 0 40px rgba(22, 119, 255, 0.05);
+            backdrop-filter: blur(20px);
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+            .title h2 {
+                font-size: 27px;
+                margin-bottom: 8px;
+            }
+
+            .title p {
+                color: #8D96A8;
+                font-size: 14px;
+            }
+        /* Error */
+        .error {
+            background: rgba(255, 70, 70, 0.1);
+            border: 1px solid rgba(255, 70, 70, 0.25);
+            color: #FF8585;
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            text-align: center;
+        }
+        /* Form */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+            .form-group label {
+                display: block;
+                font-size: 13px;
+                color: #C5CBD6;
+                margin-bottom: 8px;
+            }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+            .input-wrapper input {
+                width: 100%;
+                height: 50px;
+                background: #0D1320;
+                border: 1px solid #252E3E;
+                border-radius: 11px;
+                color: white;
+                padding: 0 15px;
+                outline: none;
+                font-size: 14px;
+                transition: 0.25s ease;
+            }
+
+                .input-wrapper input:focus {
+                    border-color: #3D8BFF;
+                    box-shadow: 0 0 0 3px rgba(61, 139, 255, 0.08);
+                }
+
+                .input-wrapper input::placeholder {
+                    color: #586273;
+                }
+        /* Password */
+        .password-input {
+            padding-right: 65px !important;
+        }
+
+        .show-btn {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #6E7788;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+            .show-btn:hover {
+                color: #4C92FF;
+            }
+        /* Create button */
+        .create-btn {
+            width: 100%;
+            height: 52px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #1677FF, #245BFF);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s ease;
+            box-shadow: 0 10px 25px rgba(22, 119, 255, 0.18);
+        }
+
+            .create-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 14px 30px rgba(22, 119, 255, 0.28);
+            }
+
+            .create-btn:active {
+                transform: translateY(0);
+            }
+        /* Login link */
+        .login-link {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 13px;
+            color: #7F8999;
+        }
+
+            .login-link a {
+                color: #4C92FF;
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+                .login-link a:hover {
+                    text-decoration: underline;
+                }
+        /* Bottom */
+        .secure-text {
+            text-align: center;
+            margin-top: 18px;
+            color: #4F5969;
+            font-size: 11px;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            .card {
+                padding: 28px 22px;
+                border-radius: 20px;
+            }
+
+            .logo h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Logo -->
+        <div class="logo">
+            <h1>
+                <span class="solve">Solve</span><span class="x">X</span>
+            </h1>
+            <p>TURN COMPLAINTS INTO SOLUTIONS</p>
+        </div>
+
+        <!-- Card -->
+        <div class="card">
+            <div class="title">
+                <h2>Create Your Account</h2>
+                <p>Join SolveX and manage your complaints smarter.</p>
+            </div>
+
+            <!-- Error message -->
+            {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <!-- Sign Up Form -->
+            <form action="/signup" method="POST">
+                <!-- Full Name -->
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <div class="input-wrapper">
+                        <input type="text"
+                               name="full_name"
+                               placeholder="Enter your full name"
+                               required>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <div class="input-wrapper">
+                        <input type="email"
+                               name="email"
+                               placeholder="Enter your email"
+                               required>
+                    </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <div class="input-wrapper">
+                        <input type="tel"
+                               name="phone"
+                               placeholder="Enter your phone number"
+                               required>
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="input-wrapper">
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               class="password-input"
+                               placeholder="Create a password"
+                               minlength="6"
+                               required>
+                        <button type="button"
+                                class="show-btn"
+                                onclick="togglePassword('password', this)">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <div class="input-wrapper">
+                        <input type="password"
+                               id="confirm_password"
+                               name="confirm_password"
+                               class="password-input"
+                               placeholder="Confirm your password"
+                               minlength="6"
+                               required>
+                        <button type="button"
+                                class="show-btn"
+                                onclick="togglePassword('confirm_password', this)">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Button -->
+                <button type="submit"
+                        class="create-btn">
+                    Create Account
+                </button>
+            </form>
+
+            <!-- Login -->
+            <div class="login-link">
+                Already have an account?
+                <a href="/login">Sign In</a>
+            </div>
+        </div>
+
+        <div class="secure-text">
+            🔒 Your information is securely stored in SolveX.
+        </div>
+    </div>
+
+    <script>
+        function togglePassword(inputId, button) {
+            const input = document.getElementById(inputId);
+            if (input.type === "password") {
+                input.type = "text";
+                button.textContent = "Hide";
+            } else {
+                input.type = "password";
+                button.textContent = "Show";
+            }
+        }
+    </script>
+</body>
+</html>

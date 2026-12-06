@@ -1,0 +1,1319 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Insights | SolveX</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        :root {
+            --bg: #070B14;
+            --sidebar: #0A0F1C;
+            --card: #0D1421;
+            --inner: #10192A;
+            --blue: #2583FF;
+            --muted: #8993A5;
+            --border: rgba(255,255,255,.07);
+            --red: #FF6678;
+            --green: #49C28A;
+            --orange: #F2B84B;
+        }
+
+        body {
+            background: var(--bg);
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* ========== SIDEBAR ========== */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 255px;
+            height: 100vh;
+            background: var(--sidebar);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .sidebar-content {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 28px 18px 15px;
+            scrollbar-width: thin;
+            scrollbar-color: #253146 transparent;
+        }
+
+        .logo {
+            padding: 0 15px;
+            margin-bottom: 42px;
+        }
+
+            .logo h1 {
+                font-size: 27px;
+                font-weight: 800;
+                letter-spacing: -1px;
+            }
+
+            .logo .solve {
+                color: white;
+            }
+
+            .logo .x {
+                color: var(--blue);
+            }
+
+            .logo p {
+                color: #667085;
+                font-size: 10px;
+                letter-spacing: 1.5px;
+                margin-top: 6px;
+            }
+
+        .menu-title {
+            color: #667085;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 0 15px;
+            margin: 20px 0 12px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 11px 15px;
+            margin-bottom: 4px;
+            border-radius: 12px;
+            color: #8E99AB;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .25s;
+            border-left: 3px solid transparent;
+        }
+
+            .menu-item:hover {
+                background: rgba(37,131,255,.08);
+                color: white;
+            }
+
+            .menu-item.active {
+                background: linear-gradient( 90deg, rgba(37,131,255,.18), rgba(37,131,255,.04) );
+                color: white;
+                border-left-color: var(--blue);
+            }
+
+        .icon {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-footer {
+            flex-shrink: 0;
+            padding: 12px 18px 18px;
+            background: var(--sidebar);
+            border-top: 1px solid var(--border);
+        }
+
+        .logout-item {
+            margin-bottom: 0;
+            color: var(--red);
+            border: 1px solid rgba(255,102,120,.15);
+            background: rgba(255,102,120,.05);
+        }
+
+            .logout-item:hover {
+                background: rgba(255,102,120,.12);
+                color: #FF8C99;
+            }
+
+        /* ========== MAIN ========== */
+
+        .main {
+            margin-left: 255px;
+            min-height: 100vh;
+            padding: 30px 38px 50px;
+        }
+
+        /* ========== TOPBAR ========== */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 32px;
+        }
+
+        .page-title h1 {
+            font-size: 27px;
+            font-weight: 700;
+            letter-spacing: -.6px;
+            margin-bottom: 6px;
+        }
+
+        .page-title p {
+            color: #7D8799;
+            font-size: 13px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .notification {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #C5D0DF;
+            text-decoration: none;
+            font-size: 20px;
+            transition: .2s;
+        }
+
+            .notification:hover {
+                color: white;
+                border-color: rgba(37,131,255,.4);
+            }
+
+        .notification-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 7px;
+            height: 7px;
+            background: var(--blue);
+            border-radius: 50%;
+        }
+
+        /* ========== PROFILE ========== */
+
+        .employee-profile-wrapper {
+            position: relative;
+            z-index: 200;
+        }
+
+        .employee-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+            .employee-profile:hover,
+            .employee-profile:focus-visible {
+                background: rgba(37,131,255,.08);
+            }
+
+        .employee-avatar,
+        .hover-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg,#2583FF,#18336F);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .employee-info strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .employee-info span {
+            display: block;
+            color: #667085;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .profile-hover-card {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            width: 280px;
+            background: var(--card);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 15px 40px rgba(0,0,0,.45);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: .25s ease;
+            pointer-events: none;
+        }
+
+            .profile-hover-card::before {
+                content: "";
+                position: absolute;
+                top: -10px;
+                left: 0;
+                right: 0;
+                height: 12px;
+            }
+
+        .employee-profile-wrapper:hover .profile-hover-card,
+        .employee-profile-wrapper:focus-within .profile-hover-card {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .hover-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+            .hover-card-header strong {
+                display: block;
+                font-size: 14px;
+                margin-bottom: 4px;
+            }
+
+            .hover-card-header p {
+                color: #667085;
+                font-size: 10px;
+            }
+
+        .hover-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 15px 0;
+        }
+
+        .hover-detail {
+            margin-bottom: 12px;
+        }
+
+            .hover-detail small {
+                display: block;
+                color: #667085;
+                font-size: 10px;
+                text-transform: uppercase;
+                letter-spacing: .8px;
+                margin-bottom: 4px;
+            }
+
+            .hover-detail p {
+                color: #E6EAF0;
+                font-size: 12px;
+            }
+
+        .hover-profile-link {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            background: rgba(37,131,255,.12);
+            border: 1px solid rgba(37,131,255,.2);
+            padding: 10px;
+            border-radius: 9px;
+            font-size: 11px;
+            transition: .2s;
+        }
+
+            .hover-profile-link:hover {
+                background: var(--blue);
+            }
+
+        /* ========== AI HEADER ========== */
+
+        .ai-header {
+            background: linear-gradient( 135deg, rgba(37,131,255,.13), var(--card) 65% );
+            border: 1px solid rgba(37,131,255,.18);
+            border-radius: 18px;
+            padding: 25px 27px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .ai-header-left {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+        }
+
+        .ai-icon {
+            width: 54px;
+            height: 54px;
+            flex-shrink: 0;
+            border-radius: 15px;
+            background: rgba(37,131,255,.12);
+            border: 1px solid rgba(37,131,255,.23);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #79B0FF;
+            font-size: 25px;
+        }
+
+        .ai-header h2 {
+            font-size: 18px;
+            margin-bottom: 7px;
+        }
+
+        .ai-header p {
+            color: #8B96A9;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .ai-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 13px;
+            border-radius: 20px;
+            background: rgba(37,131,255,.09);
+            border: 1px solid rgba(37,131,255,.2);
+            color: #79B0FF;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--blue);
+        }
+
+        /* ========== STATISTICS ========== */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4,minmax(0,1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 21px;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .stat-card::after {
+                content: "";
+                position: absolute;
+                width: 90px;
+                height: 90px;
+                right: -45px;
+                bottom: -45px;
+                background: rgba(37,131,255,.06);
+                border-radius: 50%;
+                pointer-events: none;
+            }
+
+        .stat-label {
+            color: #8993A5;
+            font-size: 11px;
+            margin-bottom: 13px;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+        }
+
+        .stat-value {
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .stat-description {
+            color: #778395;
+            font-size: 11px;
+            margin-top: 9px;
+            line-height: 1.5;
+        }
+
+        .blue {
+            color: #79B0FF;
+        }
+
+        .red {
+            color: var(--red);
+        }
+
+        .green {
+            color: var(--green);
+        }
+
+        .orange {
+            color: var(--orange);
+        }
+
+        /* ========== PANELS ========== */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 20px;
+        }
+
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
+            min-width: 0;
+        }
+
+        .panel-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+            .panel-title h3 {
+                font-size: 15px;
+                font-weight: 700;
+            }
+
+            .panel-title span {
+                color: #788395;
+                font-size: 11px;
+                white-space: nowrap;
+            }
+
+        /* ========== ANALYSIS BARS ========== */
+
+        .bar-item {
+            margin-bottom: 22px;
+        }
+
+            .bar-item:last-child {
+                margin-bottom: 0;
+            }
+
+        .bar-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .bar-name {
+            font-size: 12px;
+            color: #C9D0DC;
+            overflow-wrap: anywhere;
+        }
+
+        .bar-number {
+            font-size: 12px;
+            font-weight: 600;
+            color: #A5B0C1;
+        }
+
+        .bar-bg {
+            width: 100%;
+            height: 9px;
+            background: #171F30;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg,#176FFF,#4B9AFF);
+            border-radius: 20px;
+            transition: width .3s ease;
+        }
+
+            .bar-fill.red-fill {
+                background: linear-gradient(90deg,#D9485F,#FF6978);
+            }
+
+            .bar-fill.green-fill {
+                background: linear-gradient(90deg,#25B86A,#50D890);
+            }
+
+            .bar-fill.orange-fill {
+                background: linear-gradient(90deg,#D98B28,#FFB454);
+            }
+
+        /* ========== STATUS LIST ========== */
+
+        .status-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: var(--inner);
+            border: 1px solid rgba(255,255,255,.05);
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .status-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            color: #C6CFDC;
+        }
+
+        .status-circle {
+            width: 8px;
+            height: 8px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: var(--blue);
+        }
+
+        .status-count {
+            font-size: 11px;
+            color: #9CA8BA;
+            white-space: nowrap;
+        }
+
+        /* ========== AI SUMMARY ========== */
+
+        .summary {
+            grid-column: 1 / -1;
+            background: linear-gradient( 135deg, rgba(37,131,255,.07), var(--card) );
+            border-color: rgba(37,131,255,.15);
+        }
+
+        .summary-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 17px;
+        }
+
+        .summary-icon {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            background: rgba(37,131,255,.12);
+            border: 1px solid rgba(37,131,255,.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #79B0FF;
+            font-size: 21px;
+        }
+
+        .summary-text h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .summary-text p {
+            color: #9AA6B9;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .empty {
+            text-align: center;
+            color: #788395;
+            font-size: 12px;
+            padding: 28px 10px;
+        }
+
+        /* ========== RESPONSIVE ========== */
+
+        @media (max-width: 1200px) {
+            .stats-grid {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+        }
+
+        @media (max-width: 1050px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .summary {
+                grid-column: auto;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .sidebar {
+                width: 70px;
+            }
+
+            .sidebar-content {
+                padding: 20px 8px;
+            }
+
+            .sidebar-footer {
+                padding: 10px 8px;
+            }
+
+            .logo {
+                text-align: center;
+                padding: 0;
+                margin-bottom: 30px;
+            }
+
+                .logo h1 {
+                    font-size: 0;
+                }
+
+                    .logo h1::after {
+                        content: "X";
+                        font-size: 22px;
+                        color: var(--blue);
+                    }
+
+                .logo p,
+                .menu-title,
+                .menu-item span:not(.icon) {
+                    display: none;
+                }
+
+            .menu-item {
+                justify-content: center;
+                padding: 13px 5px;
+            }
+
+            .main {
+                margin-left: 70px;
+                padding: 22px;
+            }
+
+            .employee-info {
+                display: none;
+            }
+
+            .ai-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .main {
+                padding: 18px;
+            }
+
+            .topbar {
+                flex-wrap: wrap;
+            }
+
+            .page-title h1 {
+                font-size: 21px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ai-header {
+                padding: 20px;
+            }
+
+            .panel {
+                padding: 19px;
+            }
+
+            .panel-title {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .profile-hover-card {
+                width: min(280px,calc(100vw - 90px));
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========== SIDEBAR ========== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-content">
+
+            <div class="logo">
+                <h1>
+                    <span class="solve">Solve</span><span class="x">X</span>
+                </h1>
+                <p>EMPLOYEE WORKSPACE</p>
+            </div>
+
+            <div class="menu-title">Main Menu</div>
+
+            <a href="{{ url_for('employee_dashboard') }}"
+               class="menu-item">
+                <span class="icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/employee/dashboard#complaints"
+               class="menu-item">
+                <span class="icon">☰</span>
+                <span>Complaint Queue</span>
+            </a>
+
+            <a href="{{ url_for('employee_urgent_complaints') }}"
+               class="menu-item">
+                <span class="icon">⚠</span>
+                <span>Urgent Complaints</span>
+            </a>
+
+            <a href="{{ url_for('employee_ai_insights') }}"
+               class="menu-item active">
+                <span class="icon">◉</span>
+                <span>AI Insights</span>
+            </a>
+
+            <a href="{{ url_for('employee_notifications') }}"
+               class="menu-item">
+                <span class="icon">◌</span>
+                <span>Notifications</span>
+            </a>
+
+            <div class="menu-title">Account</div>
+
+            <a href="{{ url_for('employee_profile') }}"
+               class="menu-item">
+                <span class="icon">♙</span>
+                <span>Profile</span>
+            </a>
+
+            <a href="{{ url_for('employee_settings') }}"
+               class="menu-item">
+                <span class="icon">⚙</span>
+                <span>Settings</span>
+            </a>
+
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="{{ url_for('logout') }}"
+               class="menu-item logout-item">
+                <span class="icon">↪</span>
+                <span>Logout</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- ========== MAIN ========== -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <div class="page-title">
+                <h1>AI Insights</h1>
+                <p>AI-powered analysis of customer complaints.</p>
+            </div>
+
+            <div class="top-actions">
+
+                <a href="{{ url_for('employee_notifications') }}"
+                   class="notification"
+                   aria-label="Notifications">
+                    ◌
+                    <span class="notification-badge"></span>
+                </a>
+
+                {% set employee_name = session.get('user_name') or 'Employee' %}
+
+                <div class="employee-profile-wrapper">
+
+                    <div class="employee-profile"
+                         tabindex="0"
+                         aria-label="Employee profile information">
+
+                        <div class="employee-avatar">
+                            {{ employee_name[0]|upper }}
+                        </div>
+
+                        <div class="employee-info">
+                            <strong>{{ employee_name }}</strong>
+                            <span>Customer Service</span>
+                        </div>
+
+                    </div>
+
+                    <div class="profile-hover-card">
+
+                        <div class="hover-card-header">
+
+                            <div class="hover-avatar">
+                                {{ employee_name[0]|upper }}
+                            </div>
+
+                            <div>
+                                <strong>{{ employee_name }}</strong>
+                                <p>Customer Service Employee</p>
+                            </div>
+
+                        </div>
+
+                        <div class="hover-divider"></div>
+
+                        <div class="hover-detail">
+                            <small>Account Role</small>
+                            <p>Employee</p>
+                        </div>
+
+                        <div class="hover-detail">
+                            <small>Workspace</small>
+                            <p>SolveX Customer Support</p>
+                        </div>
+
+                        <a href="{{ url_for('employee_profile') }}"
+                           class="hover-profile-link">
+                            View Profile →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- AI HEADER -->
+
+        <div class="ai-header">
+
+            <div class="ai-header-left">
+
+                <div class="ai-icon">✦</div>
+
+                <div>
+                    <h2>SolveX Intelligence</h2>
+                    <p>
+                        AI analysis based on complaint category,
+                        sentiment, priority and routing patterns.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="ai-status">
+                <span class="status-dot"></span>
+                AI Analysis Active
+            </div>
+
+        </div>
+
+        <!-- STATISTICS -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-label">Total Complaints</div>
+                <div class="stat-value blue">
+                    {{ total_complaints }}
+                </div>
+                <div class="stat-description">
+                    Complaints analyzed by AI
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Urgent Cases</div>
+                <div class="stat-value orange">
+                    {{ urgent_complaints }}
+                </div>
+                <div class="stat-description">
+                    Require immediate attention
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Negative Sentiment</div>
+                <div class="stat-value red">
+                    {{ negative_complaints }}
+                </div>
+                <div class="stat-description">
+                    Detected negative complaints
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Resolved</div>
+                <div class="stat-value green">
+                    {{ resolved_complaints }}
+                </div>
+                <div class="stat-description">
+                    Successfully resolved
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ANALYSIS GRID -->
+
+        <div class="content-grid">
+
+            <!-- CATEGORIES -->
+
+            <div class="panel">
+
+                <div class="panel-title">
+                    <h3>Complaint Categories</h3>
+                    <span>AI Classification</span>
+                </div>
+
+                {% if categories %}
+
+                {% for item in categories %}
+
+                <div class="bar-item">
+
+                    <div class="bar-top">
+                        <span class="bar-name">
+                            {{ item.category }}
+                        </span>
+
+                        <span class="bar-number">
+                            {{ item.total }}
+                        </span>
+                    </div>
+
+                    <div class="bar-bg">
+
+                        {% if total_complaints > 0 %}
+
+                        <div class="bar-fill"
+                             style="width: {{ (item.total / total_complaints * 100)|round(0) }}%;">
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+                {% else %}
+
+                <div class="empty">
+                    No complaint data available yet.
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            <!-- SENTIMENT -->
+
+            <div class="panel">
+
+                <div class="panel-title">
+                    <h3>Customer Sentiment</h3>
+                    <span>NLP Analysis</span>
+                </div>
+
+                {% if sentiments %}
+
+                {% for item in sentiments %}
+
+                <div class="bar-item">
+
+                    <div class="bar-top">
+                        <span class="bar-name">
+                            {{ item.sentiment }}
+                        </span>
+
+                        <span class="bar-number">
+                            {{ item.total }}
+                        </span>
+                    </div>
+
+                    <div class="bar-bg">
+
+                        {% if total_complaints > 0 %}
+
+                        {% if item.sentiment == "Negative" %}
+
+                        <div class="bar-fill red-fill"
+                             style="width: {{ (item.total / total_complaints * 100)|round(0) }}%;">
+                        </div>
+
+                        {% elif item.sentiment == "Positive" %}
+
+                        <div class="bar-fill green-fill"
+                             style="width: {{ (item.total / total_complaints * 100)|round(0) }}%;">
+                        </div>
+
+                        {% else %}
+
+                        <div class="bar-fill"
+                             style="width: {{ (item.total / total_complaints * 100)|round(0) }}%;">
+                        </div>
+
+                        {% endif %}
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+                {% else %}
+
+                <div class="empty">
+                    No sentiment data available yet.
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            <!-- PRIORITY -->
+
+            <div class="panel">
+
+                <div class="panel-title">
+                    <h3>Priority Distribution</h3>
+                    <span>AI Priority Detection</span>
+                </div>
+
+                {% if priorities %}
+
+                {% for item in priorities %}
+
+                <div class="bar-item">
+
+                    <div class="bar-top">
+                        <span class="bar-name">
+                            {{ item.priority }}
+                        </span>
+
+                        <span class="bar-number">
+                            {{ item.total }}
+                        </span>
+                    </div>
+
+                    <div class="bar-bg">
+
+                        {% if total_complaints > 0 %}
+
+                        {% if item.priority == "Urgent" %}
+
+                        <div class="bar-fill red-fill"
+                             style="width: {{ (item.total / total_complaints * 100)|round(0) }}%;">
+                        </div>
+
+                        {% elif item.priority == "High" %}
+
+                        <div class="bar-fill orange-fill"
+                             style="width: {{ (item.total / total_complaints * 100)|round(0) }}%;">
+                        </div>
+
+                        {% else %}
+
+                        <div class="bar-fill"
+                             style="width: {{ (item.total / total_complaints * 100)|round(0) }}%;">
+                        </div>
+
+                        {% endif %}
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+                {% else %}
+
+                <div class="empty">
+                    No priority data available yet.
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            <!-- DEPARTMENT -->
+
+            <div class="panel">
+
+                <div class="panel-title">
+                    <h3>Department Distribution</h3>
+                    <span>Smart Routing</span>
+                </div>
+
+                {% if departments %}
+
+                {% for item in departments %}
+
+                <div class="bar-item">
+
+                    <div class="bar-top">
+                        <span class="bar-name">
+                            {{ item.department }}
+                        </span>
+
+                        <span class="bar-number">
+                            {{ item.total }}
+                        </span>
+                    </div>
+
+                    <div class="bar-bg">
+
+                        {% if total_complaints > 0 %}
+
+                        <div class="bar-fill"
+                             style="width: {{ (item.total / total_complaints * 100)|round(0) }}%;">
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+                {% else %}
+
+                <div class="empty">
+                    No department data available yet.
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            <!-- STATUS -->
+
+            <div class="panel">
+
+                <div class="panel-title">
+                    <h3>Complaint Status</h3>
+                    <span>Current Workflow</span>
+                </div>
+
+                <div class="status-list">
+
+                    {% if statuses %}
+
+                    {% for item in statuses %}
+
+                    <div class="status-row">
+
+                        <div class="status-left">
+                            <span class="status-circle"></span>
+                            {{ item.status }}
+                        </div>
+
+                        <div class="status-count">
+                            {{ item.total }} complaints
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                    {% else %}
+
+                    <div class="empty">
+                        No status data available yet.
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <!-- AI SUMMARY -->
+
+            <div class="panel summary">
+
+                <div class="summary-content">
+
+                    <div class="summary-icon">✦</div>
+
+                    <div class="summary-text">
+
+                        <h3>AI Analysis Summary</h3>
+
+                        <p>
+                            SolveX uses AI-based classification,
+                            sentiment analysis and priority detection
+                            to analyze customer complaints.
+
+                            The system identifies complaint patterns,
+                            detects negative customer sentiment,
+                            highlights urgent cases and supports
+                            smart routing to the appropriate department.
+
+                            This dashboard provides employees with a
+                            centralized overview to help them understand
+                            complaint trends and prioritize their work.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

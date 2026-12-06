@@ -1,0 +1,1214 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolveX | Dashboard</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #070B14;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* ---------- Layout ---------- */
+
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ---------- Sidebar ---------- */
+
+        .sidebar {
+            width: 255px;
+            background: #0A0F1C;
+            border-right: 1px solid rgba(255,255,255,0.07);
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            padding: 0 15px;
+            margin-bottom: 42px;
+        }
+
+            .logo span {
+                color: #2583FF;
+            }
+
+        .menu-title {
+            color: #667085;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 15px;
+            margin-bottom: 12px;
+        }
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+            .nav a {
+                text-decoration: none;
+                color: #8E99AB;
+                padding: 11px 15px;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                gap: 13px;
+                font-size: 14px;
+                transition: 0.25s;
+            }
+
+                .nav a:hover {
+                    background: rgba(37,131,255,0.08);
+                    color: white;
+                }
+
+                .nav a.active {
+                    background: linear-gradient( 90deg, rgba(37,131,255,0.18), rgba(37,131,255,0.04) );
+                    color: white;
+                    border-left: 3px solid #2583FF;
+                }
+
+        .icon {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .account-menu {
+            margin-top: 22px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .user-mini {
+            border-top: 1px solid rgba(255,255,255,0.07);
+            padding-top: 18px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2583FF, #163A8A);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .user-info {
+            overflow: hidden;
+        }
+
+            .user-info strong {
+                display: block;
+                font-size: 13px;
+            }
+
+            .user-info small {
+                color: #667085;
+                font-size: 11px;
+            }
+
+        /* ---------- Main ---------- */
+
+        .main {
+            margin-left: 255px;
+            width: calc(100% - 255px);
+            padding: 30px 38px;
+        }
+
+        /* ---------- Topbar ---------- */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .welcome small {
+            color: #7D8799;
+            font-size: 13px;
+        }
+
+        .welcome h1 {
+            font-size: 27px;
+            margin-top: 5px;
+            letter-spacing: -0.6px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .notification {
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+        }
+
+          
+        .notification {
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            transition: 0.25s;
+        }
+
+            .notification:hover {
+                background: rgba(37,131,255,0.08);
+                border-color: rgba(37,131,255,0.2);
+            }
+
+        .notification-dot {
+            width: 7px;
+            height: 7px;
+            background: #2583FF;
+            border-radius: 50%;
+            position: absolute;
+            top: 9px;
+            right: 10px;
+            box-shadow: 0 0 10px #2583FF;
+        }
+
+        .top-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2583FF, #18336F);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        /* ---------- Top User Profile ---------- */
+
+        .top-user {
+            position: relative;
+        }
+
+        .top-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2583FF, #18336F);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+            .top-avatar:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(37,131,255,0.25);
+            }
+
+        .profile-popup {
+            position: absolute;
+            top: 55px;
+            right: 0;
+            width: 260px;
+            background: #0D1421;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.45);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: 0.25s ease;
+            z-index: 100;
+        }
+
+        .top-user:hover .profile-popup {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .profile-popup-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            margin-bottom: 14px;
+        }
+
+        .profile-popup-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2583FF, #18336F);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .profile-popup-header strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .profile-popup-header small {
+            color: #667085;
+            font-size: 10px;
+        }
+
+        .profile-detail {
+            margin-bottom: 11px;
+        }
+
+        .profile-detail-label {
+            color: #667085;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 3px;
+        }
+
+        .profile-detail-value {
+            color: #E6EAF0;
+            font-size: 12px;
+            word-break: break-word;
+        }
+
+        .profile-view-btn {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            background: rgba(37,131,255,0.12);
+            border: 1px solid rgba(37,131,255,0.2);
+            padding: 9px;
+            border-radius: 9px;
+            font-size: 11px;
+            margin-top: 15px;
+            transition: 0.2s;
+        }
+
+            .profile-view-btn:hover {
+                background: #2583FF;
+            }
+
+        /* ---------- Hero ---------- */
+
+        .hero {
+            background: radial-gradient( circle at 80% 20%, rgba(37,131,255,0.16), transparent 32% ), linear-gradient(135deg, #101827, #0B111D);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 22px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            overflow: hidden;
+            position: relative;
+        }
+
+            .hero::after {
+                content: "";
+                position: absolute;
+                width: 250px;
+                height: 250px;
+                border-radius: 50%;
+                background: rgba(37,131,255,0.05);
+                right: -80px;
+                top: -100px;
+                filter: blur(5px);
+            }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-label {
+            color: #2583FF;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 9px;
+        }
+
+        .hero h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            color: #8993A5;
+            font-size: 13px;
+        }
+
+        .primary-btn {
+            border: none;
+            background: #2583FF;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+            position: relative;
+            z-index: 3;
+        }
+
+            .primary-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px rgba(37,131,255,0.25);
+            }
+
+        /* ---------- Stats ---------- */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: #0D1421;
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 17px;
+            padding: 21px;
+            transition: 0.25s;
+        }
+
+            .stat-card:hover {
+                transform: translateY(-3px);
+                border-color: rgba(37,131,255,0.25);
+            }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-title {
+            color: #8993A5;
+            font-size: 12px;
+        }
+
+        .stat-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: rgba(37,131,255,0.1);
+            color: #2583FF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-number {
+            font-size: 29px;
+            font-weight: 700;
+            margin: 15px 0 7px;
+        }
+
+        .stat-change {
+            font-size: 11px;
+            color: #6E788A;
+        }
+
+        .positive {
+            color: #49C28A;
+        }
+
+        .warning {
+            color: #F2B84B;
+        }
+
+        .danger {
+            color: #FF6678;
+        }
+
+        /* ---------- Content Grid ---------- */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+        }
+
+        .panel {
+            background: #0D1421;
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 18px;
+            padding: 23px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+            .panel-header h3 {
+                font-size: 16px;
+            }
+
+        .view-all {
+            color: #2583FF;
+            font-size: 11px;
+            text-decoration: none;
+        }
+
+        /* ---------- Complaints ---------- */
+
+        .complaint {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+            .complaint:last-child {
+                border-bottom: none;
+            }
+
+        .complaint-left {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .complaint-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: rgba(37,131,255,0.09);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2583FF;
+        }
+
+        .complaint-info strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .complaint-info small {
+            color: #687386;
+            font-size: 10px;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+        }
+
+        .status-progress {
+            background: rgba(242,184,75,0.1);
+            color: #F2B84B;
+        }
+
+        .status-resolved {
+            background: rgba(73,194,138,0.1);
+            color: #49C28A;
+        }
+
+        .status-review {
+            background: rgba(37,131,255,0.1);
+            color: #2583FF;
+        }
+
+        /* ---------- AI Panel ---------- */
+
+        .ai-panel {
+            position: relative;
+            overflow: hidden;
+        }
+
+            .ai-panel::before {
+                content: "";
+                position: absolute;
+                width: 170px;
+                height: 170px;
+                background: rgba(37,131,255,0.08);
+                border-radius: 50%;
+                right: -70px;
+                top: -70px;
+                filter: blur(10px);
+            }
+
+        .ai-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #2583FF;
+            background: rgba(37,131,255,0.08);
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .ai-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0 20px;
+        }
+
+            .ai-status strong {
+                font-size: 14px;
+            }
+
+        .active-dot {
+            color: #49C28A;
+            font-size: 11px;
+        }
+
+        .ai-item {
+            margin-bottom: 18px;
+        }
+
+        .ai-item-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 11px;
+        }
+
+            .ai-item-top span:first-child {
+                color: #8791A2;
+            }
+
+        .progress {
+            width: 100%;
+            height: 6px;
+            background: #182130;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: #2583FF;
+        }
+
+        .ai-footer {
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding-top: 16px;
+            margin-top: 5px;
+            color: #667085;
+            font-size: 10px;
+        }
+
+        /* ---------- Responsive ---------- */
+
+        @media (max-width: 1100px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 800px) {
+
+            .sidebar {
+                width: 70px;
+                padding: 20px 10px;
+            }
+
+            .logo {
+                font-size: 0;
+                text-align: center;
+            }
+
+                .logo::after {
+                    content: "X";
+                    font-size: 22px;
+                    color: #2583FF;
+                }
+
+            .menu-title,
+            .nav a span,
+            .user-info {
+                display: none;
+            }
+
+            .nav a {
+                justify-content: center;
+                padding: 13px 5px;
+            }
+
+            .user-mini {
+                justify-content: center;
+            }
+
+            .main {
+                margin-left: 70px;
+                width: calc(100% - 70px);
+                padding: 22px;
+            }
+
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .main {
+                padding: 17px;
+            }
+
+            .welcome h1 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                Solve<span>X</span>
+            </div>
+
+            <div class="menu-title">MAIN MENU</div>
+
+            <nav class="nav">
+
+                <a href="/customer/dashboard" class="active">
+                    <div class="icon">⌂</div>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="/customer/complaint/new">
+                    <div class="icon">＋</div>
+                    <span>New Complaint</span>
+                </a>
+
+                <a href="/customer/complaints">
+                    <div class="icon">▣</div>
+                    <span>My Complaints</span>
+                </a>
+
+                <a href="/customer/ai-insights">
+                    <div class="icon">✦</div>
+                    <span>AI Insights</span>
+                </a>
+
+                <a href="/customer/notifications">
+                    <div class="icon">♢</div>
+                    <span>Notifications</span>
+                </a>
+
+            </nav>
+
+            <div class="account-menu">
+
+                <div class="menu-title">ACCOUNT</div>
+
+                <nav class="nav">
+
+                    <a href="/customer/profile">
+                        <div class="icon">◎</div>
+                        <span>Profile</span>
+                    </a>
+
+                    <a href="/customer/settings">
+                        <div class="icon">⚙</div>
+                        <span>Settings</span>
+                    </a>
+
+                    <a href="/logout">
+                        <div class="icon">↪</div>
+                        <span>Logout</span>
+                    </a>
+
+                </nav>
+
+            </div>
+
+            
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div class="welcome">
+
+                    <small>Customer Portal</small>
+
+                    <h1>
+                        Good Morning, {{ user_name }} 👋
+                    </h1>
+
+                </div>
+
+                <div class="top-actions">
+
+                    <!-- NOTIFICATIONS -->
+                    <a href="/customer/notifications" class="notification">
+                        ♢
+
+                        {% if unread_notifications > 0 %}
+                        <span class="notification-dot"></span>
+                        {% endif %}
+                    </a>
+
+
+                    <!-- USER PROFILE -->
+                    <div class="top-user">
+
+                        <div class="top-avatar">
+                            {{ user.full_name[0]|upper if user and user.full_name else "T" }}
+                        </div>
+
+                        <div class="profile-popup">
+
+                            <div class="profile-popup-header">
+
+                                <div class="profile-popup-avatar">
+                                    {{ user.full_name[0]|upper if user and user.full_name else "T" }}
+                                </div>
+
+                                <div>
+                                    <strong>
+                                        {{ user.full_name }}
+                                    </strong>
+
+                                    <small>
+                                        Customer
+                                    </small>
+                                </div>
+
+                            </div>
+
+
+                            <div class="profile-detail">
+
+                                <div class="profile-detail-label">
+                                    Email
+                                </div>
+
+                                <div class="profile-detail-value">
+                                    {{ user.email }}
+                                </div>
+
+                            </div>
+
+
+                            <div class="profile-detail">
+
+                                <div class="profile-detail-label">
+                                    Phone
+                                </div>
+
+                                <div class="profile-detail-value">
+                                    {{ user.phone or "Not added" }}
+                                </div>
+
+                            </div>
+
+
+                            <div class="profile-detail">
+
+                                <div class="profile-detail-label">
+                                    Account Type
+                                </div>
+
+                                <div class="profile-detail-value">
+                                    {{ user.role|capitalize }}
+                                </div>
+
+                            </div>
+
+
+                            <a href="/customer/profile" class="profile-view-btn">
+                                View Profile →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- HERO -->
+            <section class="hero">
+
+                <div class="hero-content">
+
+                    <div class="hero-label">
+                        SOLVEX SUPPORT
+                    </div>
+
+                    <h2>
+                        Need help with something?
+                    </h2>
+
+                    <p>
+                        Submit your complaint and let SolveX handle the rest.
+                    </p>
+
+                </div>
+
+                <button class="primary-btn"
+                        onclick="window.location.href='/customer/complaint/new'">
+
+                    + Submit Complaint
+
+                </button>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="stats">
+
+                <!-- TOTAL COMPLAINTS -->
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span class="stat-title">
+                            Total Complaints
+                        </span>
+
+                        <div class="stat-icon">
+                            ▣
+                        </div>
+
+                    </div>
+
+                    <div class="stat-number">
+                        {{ total_complaints }}
+                    </div>
+
+                    <div class="stat-change">
+                        <span class="positive">
+                            ● Live
+                        </span>
+
+                        from your complaints
+
+                    </div>
+
+                </div>
+
+
+                <!-- IN PROGRESS -->
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span class="stat-title">
+                            In Progress
+                        </span>
+
+                        <div class="stat-icon">
+                            ◷
+                        </div>
+
+                    </div>
+
+                    <div class="stat-number">
+                        {{ in_progress_complaints }}
+                    </div>
+
+                    <div class="stat-change">
+                        Currently being handled
+                    </div>
+
+                </div>
+
+
+                <!-- RESOLVED -->
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span class="stat-title">
+                            Resolved
+                        </span>
+
+                        <div class="stat-icon">
+                            ✓
+                        </div>
+
+                    </div>
+
+                    <div class="stat-number">
+                        {{ resolved_complaints }}
+                    </div>
+
+                    <div class="stat-change">
+
+                        Your resolved complaints
+
+                    </div>
+
+                </div>
+
+
+                <!-- URGENT -->
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span class="stat-title">
+                            Urgent
+                        </span>
+
+                        <div class="stat-icon">
+                            !
+                        </div>
+
+                    </div>
+
+                    <div class="stat-number">
+                        {{ urgent_complaints }}
+                    </div>
+
+                    <div class="stat-change">
+
+                        <span class="danger">
+                            Needs attention
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- LOWER CONTENT -->
+            <section class="content-grid">
+
+                <!-- RECENT COMPLAINTS -->
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <h3>Recent Complaints</h3>
+
+                        <a href="/customer/complaints" class="view-all">
+                            View All →
+                        </a>
+                    </div>
+
+                    {% for complaint in recent_complaints %}
+
+                    <div class="complaint">
+
+                        <div class="complaint-left">
+
+                            <div class="complaint-icon">
+                                ▣
+                            </div>
+
+                            <div class="complaint-info">
+
+                                <strong>
+                                    <a href="{{ url_for('complaint_details', complaint_id=complaint.complaint_id) }}"
+                                       style="color: white; text-decoration: none;">
+                                        {{ complaint.subject }}
+                                    </a>
+                                </strong>
+
+                                <small>
+                                    #{{ complaint.complaint_id }}
+                                    •
+                                    {{ complaint.created_at.strftime('%d %b %Y') if complaint.created_at else '' }}
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <span class="status
+                {% if complaint.status == 'Resolved' %}
+                    status-resolved
+                {% elif complaint.status == 'In Progress' %}
+                    status-progress
+                {% else %}
+                    status-review
+                {% endif %}
+            ">
+                            {{ complaint.status }}
+                        </span>
+
+                    </div>
+
+                    {% else %}
+
+                    <p style="color: #8993A5; font-size: 13px;">
+                        No complaints submitted yet.
+                    </p>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- AI INSIGHTS -->
+                <div class="panel ai-panel">
+
+                    <div class="ai-badge">
+                        ✦ AI POWERED
+                    </div>
+
+                    <div class="ai-status">
+
+                        <strong>
+                            Complaint Intelligence
+                        </strong>
+
+                        <span class="active-dot">
+                            ● Active
+                        </span>
+
+                    </div>
+
+                    <!-- SENTIMENT ANALYSIS -->
+                    {% for label in ['Negative', 'Neutral', 'Positive'] %}
+
+                    <div class="ai-item">
+
+                        <div class="ai-item-top">
+
+                            <span>
+                                {{ label }} Sentiment
+                            </span>
+
+                            <span>
+                                {{ sentiment_percentages.get(label, 0) }}%
+                            </span>
+
+                        </div>
+
+                        <div class="progress">
+
+                            <div class="progress-fill"
+                                 style="width: {{ sentiment_percentages.get(label, 0) }}%;">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+
+                    <!-- TOP CATEGORY -->
+
+                    <div class="ai-item">
+
+                        <div class="ai-item-top">
+
+                            <span>
+                                Top Category
+                            </span>
+
+                            <strong>
+                                {{ top_category or 'No data yet' }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="ai-footer">
+                        Based on AI analysis of your submitted complaints.
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+</body>
+</html>

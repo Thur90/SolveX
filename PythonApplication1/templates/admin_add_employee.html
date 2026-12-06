@@ -1,0 +1,186 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Employee | SolveX</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #070B14;
+            color: white;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            padding: 24px 38px;
+            border-bottom: 1px solid #1B2535;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+            .logo span {
+                color: #3D8BFF;
+            }
+
+        .back {
+            color: #8993A4;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+            .back:hover {
+                color: white;
+            }
+
+        .container {
+            max-width: 550px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #8993A4;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: #0D1421;
+            border: 1px solid rgba(255,255,255,.07);
+            border-radius: 18px;
+            padding: 30px;
+        }
+
+        label {
+            display: block;
+            color: #B4BECC;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 20px;
+            border: 1px solid #253146;
+            border-radius: 9px;
+            background: #080E19;
+            color: white;
+            outline: none;
+        }
+
+            input:focus {
+                border-color: #3D8BFF;
+            }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: #3D8BFF;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+            .btn:hover {
+                background: #2675EA;
+            }
+
+        .error {
+            background: rgba(255,75,75,.1);
+            color: #FF7777;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <div class="logo">Solve<span>X</span></div>
+
+        <a href="{{ url_for('admin_employees') }}" class="back">
+            ← Back to Employees
+        </a>
+    </div>
+
+    <div class="container">
+
+        <h1>Add New Employee</h1>
+        <p class="subtitle">
+            Create a new employee account for SolveX
+        </p>
+
+        <div class="card">
+
+            {% if error %}
+            <div class="error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST"
+                  action="{{ url_for('admin_add_employee') }}">
+
+                <label>Full Name *</label>
+                <input type="text"
+                       name="full_name"
+                       placeholder="Enter employee full name"
+                       required>
+
+                <label>Email Address *</label>
+                <input type="email"
+                       name="email"
+                       placeholder="employee@example.com"
+                       required>
+
+                <label>Phone Number</label>
+                <input type="tel"
+                       name="phone"
+                       placeholder="Enter phone number">
+
+                <label>Password *</label>
+                <input type="password"
+                       name="password"
+                       minlength="8"
+                       required>
+
+                <label>Confirm Password *</label>
+                <input type="password"
+                       name="confirm_password"
+                       minlength="8"
+                       required>
+
+                <button type="submit" class="btn">
+                    Create Employee Account
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
+

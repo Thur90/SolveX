@@ -1,0 +1,448 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | SolveX</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #07111f;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* =========================
+   SIDEBAR
+========================= */
+
+        .sidebar {
+            width: 255px;
+            background: #0A0F1C;
+            border-right: 1px solid rgba(255,255,255,0.07);
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            padding: 0 15px;
+            margin-bottom: 42px;
+        }
+
+            .logo span {
+                color: #2583FF;
+            }
+
+        .menu-title {
+            color: #667085;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 15px;
+            margin-bottom: 12px;
+        }
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+            .nav a {
+                text-decoration: none;
+                color: #8E99AB;
+                padding: 11px 15px;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                gap: 13px;
+                font-size: 14px;
+                transition: 0.25s;
+            }
+
+                .nav a:hover {
+                    background: rgba(37,131,255,0.08);
+                    color: white;
+                }
+
+                .nav a.active {
+                    background: linear-gradient( 90deg, rgba(37,131,255,0.18), rgba(37,131,255,0.04) );
+                    color: white;
+                    border-left: 3px solid #2583FF;
+                }
+
+        .icon {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .account-menu {
+            margin-top: 22px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .user-mini {
+            border-top: 1px solid rgba(255,255,255,0.07);
+            padding-top: 18px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2583FF, #163A8A);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .user-info {
+            overflow: hidden;
+        }
+
+            .user-info strong {
+                display: block;
+                font-size: 13px;
+            }
+
+            .user-info small {
+                color: #667085;
+                font-size: 11px;
+            }
+        /* MAIN */
+
+        .main {
+            margin-left: 255px;
+            padding: 42px 48px;
+            min-height: 100vh;
+        }
+
+        .page-title {
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .page-subtitle {
+            margin-top: 8px;
+            color: #7f93aa;
+            font-size: 14px;
+        }
+
+        .settings-card {
+            margin-top: 35px;
+            max-width: 760px;
+            background: #0c1929;
+            border: 1px solid #1b3048;
+            border-radius: 16px;
+            padding: 30px;
+        }
+
+        .card-title {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .card-description {
+            color: #71869e;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            color: #9bb0c6;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            background: #071321;
+            border: 1px solid #223a54;
+            border-radius: 9px;
+            padding: 13px 14px;
+            color: #ffffff;
+            font-size: 13px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+            input:focus {
+                border-color: #42a5ff;
+                box-shadow: 0 0 0 3px rgba(66,165,255,0.08);
+            }
+
+        .save-btn {
+            margin-top: 5px;
+            background: #1687e8;
+            border: none;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+            .save-btn:hover {
+                background: #2799f5;
+            }
+
+        .message {
+            margin-bottom: 20px;
+            padding: 12px 15px;
+            border-radius: 9px;
+            background: #103b2b;
+            border: 1px solid #1d6b4c;
+            color: #63dca4;
+            font-size: 13px;
+        }
+
+        .error {
+            margin-bottom: 20px;
+            padding: 12px 15px;
+            border-radius: 9px;
+            background: #3a1720;
+            border: 1px solid #6e2938;
+            color: #ff879b;
+            font-size: 13px;
+        }
+
+        .security-box {
+            margin-top: 30px;
+            padding: 18px;
+            background: #091624;
+            border: 1px solid #1a2d42;
+            border-radius: 10px;
+        }
+
+        .security-title {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .security-text {
+            color: #657b92;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            Solve<span>X</span>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="nav">
+
+            <a href="/customer/dashboard">
+                <div class="icon">⌂</div>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/customer/complaint/new">
+                <div class="icon">＋</div>
+                <span>New Complaint</span>
+            </a>
+
+            <a href="/customer/complaints">
+                <div class="icon">▣</div>
+                <span>My Complaints</span>
+            </a>
+
+            <a href="/customer/ai-insights">
+                <div class="icon">✦</div>
+                <span>AI Insights</span>
+            </a>
+
+            <a href="/customer/notifications">
+                <div class="icon">♢</div>
+                <span>Notifications</span>
+            </a>
+
+        </nav>
+
+        <div class="account-menu">
+
+            <div class="menu-title">ACCOUNT</div>
+
+            <nav class="nav">
+
+                <a href="/customer/profile">
+                    <div class="icon">◎</div>
+                    <span>Profile</span>
+                </a>
+
+                <a href="/customer/settings" class="active">
+                    <div class="icon">⚙</div>
+                    <span>Settings</span>
+                </a>
+
+                <a href="/logout">
+                    <div class="icon">↪</div>
+                    <span>Logout</span>
+                </a>
+
+            </nav>
+
+        </div>
+
+       
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <div class="page-title">
+            Settings
+        </div>
+
+        <div class="page-subtitle">
+            Manage your account security and password.
+        </div>
+
+
+        <div class="settings-card">
+
+            <div class="card-title">
+                Change Password
+            </div>
+
+            <div class="card-description">
+                Update your password to keep your SolveX account secure.
+            </div>
+
+
+            {% if message %}
+            <div class="message">
+                {{ message }}
+            </div>
+            {% endif %}
+
+
+            {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+            {% endif %}
+
+
+            <form method="POST">
+
+                <div class="form-group">
+
+                    <label for="current_password">
+                        Current Password
+                    </label>
+
+                    <input type="password"
+                           id="current_password"
+                           name="current_password"
+                           placeholder="Enter your current password"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="new_password">
+                        New Password
+                    </label>
+
+                    <input type="password"
+                           id="new_password"
+                           name="new_password"
+                           placeholder="Enter your new password"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="confirm_password">
+                        Confirm New Password
+                    </label>
+
+                    <input type="password"
+                           id="confirm_password"
+                           name="confirm_password"
+                           placeholder="Confirm your new password"
+                           required>
+
+                </div>
+
+
+                <button type="submit" class="save-btn">
+                    Change Password
+                </button>
+
+            </form>
+
+
+            <div class="security-box">
+
+                <div class="security-title">
+                    Account Security
+                </div>
+
+                <div class="security-text">
+                    For your security, you must enter your current password
+                    before creating a new password.
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
