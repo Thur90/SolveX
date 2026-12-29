@@ -21,7 +21,11 @@
     <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="ai_evaluation.py" />
+    <Compile Include="ai_final_evaluation.py" />
     <Compile Include="app.py" />
+    <Compile Include="generate_dataset.py" />
+    <Compile Include="rules_evaluation.py" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="templates\" />
@@ -29,6 +33,8 @@
   <ItemGroup>
     <Content Include=".env" />
     <Content Include=".gitignore" />
+    <Content Include="complaints_dataset.csv" />
+    <Content Include="final_test_dataset.csv" />
     <Content Include="templates\admin_add_employee.html" />
     <Content Include="templates\admin_ai_insights.html" />
     <Content Include="templates\admin_all_complaints.html" />

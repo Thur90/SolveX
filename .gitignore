@@ -12,3 +12,5 @@ env/
 *.suo
 *.log
 *.bak
+PythonApplication1/instance/
+.env

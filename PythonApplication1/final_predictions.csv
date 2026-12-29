@@ -1,0 +1,151 @@
+Description,Actual Category,Predicted Category,Result
+My automatic renewal cost more than advertised,Billing,Billing,Correct
+The company has taken money without my approval,Billing,Service,Incorrect
+I cannot understand the extra fees on my statement,Billing,Technical,Incorrect
+My promotional voucher was ignored at checkout,Billing,Billing,Correct
+The merchant has not returned my deposit,Billing,Technical,Incorrect
+I paid for a premium plan but was billed again,Billing,Billing,Correct
+The tax calculation on my purchase is incorrect,Billing,Billing,Correct
+My wallet balance decreased without a purchase,Billing,Billing,Correct
+I was billed for a product I never ordered,Billing,Billing,Correct
+The installment amount exceeds our agreement,Billing,Service,Incorrect
+My cancellation fee was calculated incorrectly,Billing,Billing,Correct
+The merchant collected more money than agreed,Billing,Service,Incorrect
+I need reimbursement for an unused subscription,Billing,Billing,Correct
+My payment confirmation shows the wrong total,Billing,Billing,Correct
+The company applied an unexpected late fee,Billing,Billing,Correct
+I have been billed for an inactive account,Billing,Billing,Correct
+The advertised price differs from the final charge,Billing,Technical,Incorrect
+My prepaid credit disappeared after renewal,Billing,Billing,Correct
+The exchange rate used for my purchase is incorrect,Billing,Billing,Correct
+I received a demand for money I already paid,Billing,Billing,Correct
+The checkout process rejected my credit card,Billing,Billing,Correct
+My outstanding balance should be zero,Billing,Billing,Correct
+The company did not honor the agreed discount,Billing,Technical,Incorrect
+An additional amount was taken from my wallet,Billing,Billing,Correct
+I paid the full amount but received another bill,Billing,Service,Incorrect
+My purchase was cancelled but the money was retained,Billing,Billing,Correct
+The monthly subscription price increased without notice,Billing,Billing,Correct
+I was incorrectly billed for international charges,Billing,Billing,Correct
+The amount deducted does not match my purchase,Billing,Technical,Incorrect
+My insurance payment was collected twice,Billing,Billing,Correct
+I received an incorrect financial statement,Billing,Billing,Correct
+The company has not reimbursed my travel expenses,Billing,Service,Incorrect
+My account shows an unexplained financial deduction,Billing,Billing,Correct
+The final cost includes fees I never accepted,Billing,Service,Incorrect
+My refund amount is smaller than expected,Billing,Billing,Correct
+I was charged for an unsuccessful booking,Billing,Billing,Correct
+The payment provider withheld my funds,Billing,Service,Incorrect
+My loyalty discount was missing from the receipt,Billing,Billing,Correct
+The company continues collecting membership fees,Billing,Service,Incorrect
+My installment payment was not recorded,Billing,Billing,Correct
+The merchant refused to return an overpayment,Billing,Technical,Incorrect
+I received a penalty despite paying on time,Billing,Technical,Incorrect
+The amount payable is different from the quotation,Billing,Technical,Incorrect
+My digital wallet transfer did not reach the recipient,Billing,Billing,Correct
+The purchase price was calculated using the wrong currency,Billing,Billing,Correct
+I received a bill belonging to another customer,Billing,Technical,Incorrect
+My advance payment was not deducted from the total,Billing,Billing,Correct
+The company applied an incorrect interest charge,Billing,Billing,Correct
+I am disputing a transaction on my statement,Billing,Billing,Correct
+My account was charged for an unused feature,Billing,Billing,Correct
+The screen becomes unresponsive after signing in,Technical,Service,Incorrect
+The portal repeatedly disconnects during use,Technical,Technical,Correct
+My authentication request keeps timing out,Technical,Service,Incorrect
+The registration button does nothing when pressed,Technical,Technical,Correct
+The software installation cannot be completed,Technical,Technical,Correct
+The page redirects me to an invalid address,Technical,Technical,Correct
+The application displays corrupted characters,Technical,Technical,Correct
+My saved preferences disappear after restarting,Technical,Billing,Incorrect
+The password field does not accept keyboard input,Technical,Technical,Correct
+The platform shows a database connection error,Technical,Technical,Correct
+The interface becomes unusable on my tablet,Technical,Service,Incorrect
+The system cannot generate the requested document,Technical,Technical,Correct
+The attachment preview remains blank,Technical,Service,Incorrect
+The application closes whenever I open settings,Technical,Technical,Correct
+The verification page is stuck loading,Technical,Technical,Correct
+My browser displays an invalid certificate warning,Technical,Technical,Correct
+The platform cannot synchronize my information,Technical,Technical,Correct
+The notification feature stopped functioning,Technical,Service,Incorrect
+The report export produces an unreadable file,Technical,Technical,Correct
+The software update failed to install,Technical,Technical,Correct
+The system displays an internal exception,Technical,Technical,Correct
+The navigation menu disappears after refreshing,Technical,Technical,Correct
+The online form refuses valid input,Technical,Technical,Correct
+The application consumes excessive memory,Technical,Technical,Correct
+The server connection keeps dropping,Technical,Technical,Correct
+The search results page fails to render,Technical,Technical,Correct
+The profile picture upload returns an error,Technical,Technical,Correct
+The interface freezes when switching tabs,Technical,Service,Incorrect
+The reset password function produces an exception,Technical,Technical,Correct
+The application is incompatible with my browser,Technical,Technical,Correct
+The system logs me out unexpectedly,Technical,Technical,Correct
+The website fails to display its images,Technical,Technical,Correct
+The platform returns a page not found message,Technical,Technical,Correct
+The application cannot read my uploaded file,Technical,Technical,Correct
+The keyboard shortcuts are not functioning,Technical,Technical,Correct
+The portal shows an authentication failure,Technical,Billing,Incorrect
+The settings page cannot save my preferences,Technical,Technical,Correct
+The software fails when processing large files,Technical,Technical,Correct
+The application displays duplicate records,Technical,Technical,Correct
+The system clock shows incorrect timestamps,Technical,Billing,Incorrect
+The dashboard charts do not render correctly,Technical,Technical,Correct
+The website layout breaks on smaller screens,Technical,Technical,Correct
+The confirmation button remains disabled,Technical,Service,Incorrect
+The application cannot connect to its database,Technical,Technical,Correct
+The system repeatedly displays a loading animation,Technical,Technical,Correct
+The platform rejects supported file formats,Technical,Technical,Correct
+The browser session expires immediately,Technical,Technical,Correct
+The application fails to retrieve stored records,Technical,Technical,Correct
+The system crashes when generating a report,Technical,Technical,Correct
+The portal displays a network timeout message,Technical,Technical,Correct
+The receptionist refused to answer my questions,Service,Service,Correct
+My package was delivered to the wrong location,Service,Billing,Incorrect
+The company failed to provide the promised assistance,Service,Service,Correct
+The staff treated me disrespectfully,Service,Service,Correct
+My scheduled consultation was postponed repeatedly,Service,Billing,Incorrect
+The customer care representative gave misleading advice,Service,Service,Correct
+The repair team never arrived at my house,Service,Service,Correct
+The organization ignored my previous correspondence,Service,Service,Correct
+My replacement product has not arrived,Service,Service,Correct
+The manager refused to address my concerns,Service,Service,Correct
+The employee provided incomplete instructions,Service,Service,Correct
+My reservation was changed without permission,Service,Service,Correct
+The delivery driver behaved inappropriately,Service,Service,Correct
+The company failed to meet its promised deadline,Service,Service,Correct
+The help desk transferred me between departments repeatedly,Service,Service,Correct
+The maintenance work was completed poorly,Service,Service,Correct
+My requested documents were never delivered,Service,Billing,Incorrect
+The staff showed no interest in resolving my concern,Service,Service,Correct
+The organization did not fulfill its commitment,Service,Technical,Incorrect
+My telephone inquiry was handled unprofessionally,Service,Billing,Incorrect
+The company sent the wrong product,Service,Service,Correct
+The appointment coordinator forgot my reservation,Service,Service,Correct
+The support representative ended the conversation abruptly,Service,Service,Correct
+My complaint has been ignored for several weeks,Service,Billing,Incorrect
+The employees were unwilling to explain the procedure,Service,Technical,Incorrect
+The delivery team damaged my belongings,Service,Service,Correct
+The company failed to arrange the promised installation,Service,Service,Correct
+My scheduled collection was missed,Service,Service,Correct
+The representative made an inappropriate comment,Service,Service,Correct
+The organization provided an unsatisfactory experience,Service,Service,Correct
+My application has been awaiting staff approval for weeks,Service,Service,Correct
+The customer care department never returned my call,Service,Service,Correct
+The technician performed an incomplete repair,Service,Service,Correct
+The company did not provide the agreed facilities,Service,Technical,Incorrect
+My requested replacement was refused without explanation,Service,Billing,Incorrect
+The employee gave me conflicting instructions,Service,Service,Correct
+The organization failed to communicate schedule changes,Service,Technical,Incorrect
+The courier left my package unattended,Service,Service,Correct
+The supervisor did not investigate my concern,Service,Technical,Incorrect
+My accommodation was not prepared upon arrival,Service,Billing,Incorrect
+The staff failed to follow the agreed procedure,Service,Service,Correct
+The company provided a lower quality product than promised,Service,Service,Correct
+My scheduled transportation did not arrive,Service,Service,Correct
+The representative failed to explain the available options,Service,Service,Correct
+The organization repeatedly postponed my request,Service,Service,Correct
+The staff handled my belongings carelessly,Service,Service,Correct
+The company did not provide adequate after sales assistance,Service,Technical,Incorrect
+My appointment was assigned to another customer,Service,Billing,Incorrect
+The employee refused to escalate my concern,Service,Service,Correct
+The organization failed to deliver the promised experience,Service,Technical,Incorrect

@@ -974,7 +974,7 @@
                 </div>
 
                 <div class="stat-note">
-                    High priority complaints
+                    Urgent priority complaints
                 </div>
 
             </div>
@@ -1098,8 +1098,8 @@
                             </td>
 
                             <td>
-                                <span class="badge {{ (complaint.priority or 'Normal')|lower }}">
-                                    {{ complaint.priority or "Normal" }}
+                                <span class="badge {{ (complaint.priority or 'Pending Analysis')|lower|replace(' ', '-') }}">
+                                    {{ complaint.priority or "Pending Analysis" }}
                                 </span>
                             </td>
 

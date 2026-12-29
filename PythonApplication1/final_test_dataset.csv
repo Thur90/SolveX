@@ -1,0 +1,151 @@
+description,category
+My automatic renewal cost more than advertised,Billing
+The company has taken money without my approval,Billing
+I cannot understand the extra fees on my statement,Billing
+My promotional voucher was ignored at checkout,Billing
+The merchant has not returned my deposit,Billing
+I paid for a premium plan but was billed again,Billing
+The tax calculation on my purchase is incorrect,Billing
+My wallet balance decreased without a purchase,Billing
+I was billed for a product I never ordered,Billing
+The installment amount exceeds our agreement,Billing
+My cancellation fee was calculated incorrectly,Billing
+The merchant collected more money than agreed,Billing
+I need reimbursement for an unused subscription,Billing
+My payment confirmation shows the wrong total,Billing
+The company applied an unexpected late fee,Billing
+I have been billed for an inactive account,Billing
+The advertised price differs from the final charge,Billing
+My prepaid credit disappeared after renewal,Billing
+The exchange rate used for my purchase is incorrect,Billing
+I received a demand for money I already paid,Billing
+The checkout process rejected my credit card,Billing
+My outstanding balance should be zero,Billing
+The company did not honor the agreed discount,Billing
+An additional amount was taken from my wallet,Billing
+I paid the full amount but received another bill,Billing
+My purchase was cancelled but the money was retained,Billing
+The monthly subscription price increased without notice,Billing
+I was incorrectly billed for international charges,Billing
+The amount deducted does not match my purchase,Billing
+My insurance payment was collected twice,Billing
+I received an incorrect financial statement,Billing
+The company has not reimbursed my travel expenses,Billing
+My account shows an unexplained financial deduction,Billing
+The final cost includes fees I never accepted,Billing
+My refund amount is smaller than expected,Billing
+I was charged for an unsuccessful booking,Billing
+The payment provider withheld my funds,Billing
+My loyalty discount was missing from the receipt,Billing
+The company continues collecting membership fees,Billing
+My installment payment was not recorded,Billing
+The merchant refused to return an overpayment,Billing
+I received a penalty despite paying on time,Billing
+The amount payable is different from the quotation,Billing
+My digital wallet transfer did not reach the recipient,Billing
+The purchase price was calculated using the wrong currency,Billing
+I received a bill belonging to another customer,Billing
+My advance payment was not deducted from the total,Billing
+The company applied an incorrect interest charge,Billing
+I am disputing a transaction on my statement,Billing
+My account was charged for an unused feature,Billing
+The screen becomes unresponsive after signing in,Technical
+The portal repeatedly disconnects during use,Technical
+My authentication request keeps timing out,Technical
+The registration button does nothing when pressed,Technical
+The software installation cannot be completed,Technical
+The page redirects me to an invalid address,Technical
+The application displays corrupted characters,Technical
+My saved preferences disappear after restarting,Technical
+The password field does not accept keyboard input,Technical
+The platform shows a database connection error,Technical
+The interface becomes unusable on my tablet,Technical
+The system cannot generate the requested document,Technical
+The attachment preview remains blank,Technical
+The application closes whenever I open settings,Technical
+The verification page is stuck loading,Technical
+My browser displays an invalid certificate warning,Technical
+The platform cannot synchronize my information,Technical
+The notification feature stopped functioning,Technical
+The report export produces an unreadable file,Technical
+The software update failed to install,Technical
+The system displays an internal exception,Technical
+The navigation menu disappears after refreshing,Technical
+The online form refuses valid input,Technical
+The application consumes excessive memory,Technical
+The server connection keeps dropping,Technical
+The search results page fails to render,Technical
+The profile picture upload returns an error,Technical
+The interface freezes when switching tabs,Technical
+The reset password function produces an exception,Technical
+The application is incompatible with my browser,Technical
+The system logs me out unexpectedly,Technical
+The website fails to display its images,Technical
+The platform returns a page not found message,Technical
+The application cannot read my uploaded file,Technical
+The keyboard shortcuts are not functioning,Technical
+The portal shows an authentication failure,Technical
+The settings page cannot save my preferences,Technical
+The software fails when processing large files,Technical
+The application displays duplicate records,Technical
+The system clock shows incorrect timestamps,Technical
+The dashboard charts do not render correctly,Technical
+The website layout breaks on smaller screens,Technical
+The confirmation button remains disabled,Technical
+The application cannot connect to its database,Technical
+The system repeatedly displays a loading animation,Technical
+The platform rejects supported file formats,Technical
+The browser session expires immediately,Technical
+The application fails to retrieve stored records,Technical
+The system crashes when generating a report,Technical
+The portal displays a network timeout message,Technical
+The receptionist refused to answer my questions,Service
+My package was delivered to the wrong location,Service
+The company failed to provide the promised assistance,Service
+The staff treated me disrespectfully,Service
+My scheduled consultation was postponed repeatedly,Service
+The customer care representative gave misleading advice,Service
+The repair team never arrived at my house,Service
+The organization ignored my previous correspondence,Service
+My replacement product has not arrived,Service
+The manager refused to address my concerns,Service
+The employee provided incomplete instructions,Service
+My reservation was changed without permission,Service
+The delivery driver behaved inappropriately,Service
+The company failed to meet its promised deadline,Service
+The help desk transferred me between departments repeatedly,Service
+The maintenance work was completed poorly,Service
+My requested documents were never delivered,Service
+The staff showed no interest in resolving my concern,Service
+The organization did not fulfill its commitment,Service
+My telephone inquiry was handled unprofessionally,Service
+The company sent the wrong product,Service
+The appointment coordinator forgot my reservation,Service
+The support representative ended the conversation abruptly,Service
+My complaint has been ignored for several weeks,Service
+The employees were unwilling to explain the procedure,Service
+The delivery team damaged my belongings,Service
+The company failed to arrange the promised installation,Service
+My scheduled collection was missed,Service
+The representative made an inappropriate comment,Service
+The organization provided an unsatisfactory experience,Service
+My application has been awaiting staff approval for weeks,Service
+The customer care department never returned my call,Service
+The technician performed an incomplete repair,Service
+The company did not provide the agreed facilities,Service
+My requested replacement was refused without explanation,Service
+The employee gave me conflicting instructions,Service
+The organization failed to communicate schedule changes,Service
+The courier left my package unattended,Service
+The supervisor did not investigate my concern,Service
+My accommodation was not prepared upon arrival,Service
+The staff failed to follow the agreed procedure,Service
+The company provided a lower quality product than promised,Service
+My scheduled transportation did not arrive,Service
+The representative failed to explain the available options,Service
+The organization repeatedly postponed my request,Service
+The staff handled my belongings carelessly,Service
+The company did not provide adequate after sales assistance,Service
+My appointment was assigned to another customer,Service
+The employee refused to escalate my concern,Service
+The organization failed to deliver the promised experience,Service

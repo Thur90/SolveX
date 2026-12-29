@@ -1,0 +1,21 @@
+Test ID,Description,Expected Sentiment,Actual Sentiment,Sentiment Result,Expected Priority,Actual Priority,Priority Result,Expected Department,Actual Department,Department Result
+1,My payment failed and I need help urgently.,Negative,Negative,Pass,Urgent,Urgent,Pass,Finance,Finance,Pass
+2,I am angry about the incorrect billing amount.,Negative,Negative,Pass,High,High,Pass,Finance,Customer Service,Fail
+3,There is a problem with my refund.,Negative,Negative,Pass,Medium,Medium,Pass,Finance,Finance,Pass
+4,Please send me a copy of my invoice.,Neutral,Neutral,Pass,Low,Low,Pass,Finance,Finance,Pass
+5,Thank you for the excellent payment support.,Positive,Positive,Pass,Low,Low,Pass,Finance,Customer Service,Fail
+6,The website has a critical error.,Negative,Neutral,Fail,Urgent,Urgent,Pass,IT,IT,Pass
+7,I am disappointed because the app keeps crashing.,Negative,Negative,Pass,High,High,Pass,IT,Customer Service,Fail
+8,The login system has a problem.,Negative,Negative,Pass,Medium,Medium,Pass,IT,IT,Pass
+9,Please explain how to access the website.,Neutral,Neutral,Pass,Low,Low,Pass,IT,IT,Pass
+10,The application is working perfectly.,Positive,Positive,Pass,Low,Low,Pass,IT,IT,Pass
+11,My service is delayed and I need help immediately.,Negative,Negative,Pass,Urgent,Urgent,Pass,Customer Service,Finance,Fail
+12,I am unhappy with the customer service.,Negative,Neutral,Fail,High,High,Pass,Customer Service,Customer Service,Pass
+13,There is a delay in my delivery.,Negative,Negative,Pass,Medium,Medium,Pass,Customer Service,Customer Service,Pass
+14,Please confirm my appointment date.,Neutral,Neutral,Pass,Low,Low,Pass,Customer Service,Customer Service,Pass
+15,The support team was very helpful.,Positive,Positive,Pass,Low,Low,Pass,Customer Service,Customer Service,Pass
+16,My payment was deducted twice.,Negative,Neutral,Fail,Medium,Low,Fail,Finance,Finance,Pass
+17,The system displays a blank screen.,Negative,Neutral,Fail,Medium,Low,Fail,IT,IT,Pass
+18,Nobody has responded to my service request.,Negative,Neutral,Fail,Medium,Low,Fail,Customer Service,Customer Service,Pass
+19,I am not happy with the billing service.,Negative,Positive,Fail,Medium,Low,Fail,Finance,IT,Fail
+20,The website is working well now.,Positive,Neutral,Fail,Low,Low,Pass,IT,IT,Pass

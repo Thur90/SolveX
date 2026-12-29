@@ -18,12 +18,15 @@ import pymysql
 import csv
 import io
 import os
+import uuid
 import smtplib
 
 from email.message import EmailMessage
+from werkzeug.utils import secure_filename
 from dotenv import load_dotenv
 from datetime import datetime, timedelta
-
+from flask import send_from_directory
+from pathlib import Path
 from itsdangerous import (
     URLSafeTimedSerializer,
     SignatureExpired,
@@ -51,6 +54,14 @@ load_dotenv()
 # =========================
 
 app = Flask(__name__)
+# Attachment settings
+UPLOAD_FOLDER = os.path.join(app.instance_path, "uploads")
+ALLOWED_EXTENSIONS = {"jpg", "jpeg", "png", "pdf"}
+
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
+app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
+app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 
 
 # =========================
@@ -289,51 +300,17 @@ def reset_password(token):
 
 def classify_complaint(description):
 
-    training_texts = [
-        "my payment failed",
-        "I was charged twice",
-        "I have a billing problem",
-        "wrong amount was charged",
-        "refund has not been received",
-        "payment issue with my account",
+    dataset_path = Path(__file__).parent / "complaints_dataset.csv"
 
-        "the website is not working",
-        "the application has an error",
-        "I cannot login to the system",
-        "the system keeps crashing",
-        "technical problem with the website",
-        "the app is not responding",
+    training_texts = []
+    training_labels = []
 
-        "my service is delayed",
-        "I have been waiting for my service",
-        "the service was very slow",
-        "my request has not been completed",
-        "there is a delay in my service",
-        "I have been waiting for a long time"
-    ]
+    with open(dataset_path, "r", encoding="utf-8") as file:
+        reader = csv.DictReader(file)
 
-    training_labels = [
-        "Billing",
-        "Billing",
-        "Billing",
-        "Billing",
-        "Billing",
-        "Billing",
-
-        "Technical",
-        "Technical",
-        "Technical",
-        "Technical",
-        "Technical",
-        "Technical",
-
-        "Service",
-        "Service",
-        "Service",
-        "Service",
-        "Service",
-        "Service"
-    ]
+        for row in reader:
+            training_texts.append(row["description"])
+            training_labels.append(row["category"])
 
     vectorizer = TfidfVectorizer()
 
@@ -348,8 +325,6 @@ def classify_complaint(description):
     prediction = model.predict(complaint_vector)
 
     return prediction[0]
-
-
 # =========================
 # AI SENTIMENT ANALYSIS
 # =========================
@@ -853,7 +828,43 @@ def new_complaint():
 
         subject = request.form.get("subject")
         description = request.form.get("description")
+                # Attachment handling
+        attachment = request.files.get("attachment")
+        attachment_name = None
 
+        if attachment and attachment.filename:
+
+            filename = secure_filename(attachment.filename)
+
+            extension = filename.rsplit(".", 1)[-1].lower()
+
+            if "." not in filename or extension not in ALLOWED_EXTENSIONS:
+                return render_template(
+                    "submit_complaint.html",
+                    error="Only JPG, JPEG, PNG and PDF files are allowed."
+                )
+
+            header = attachment.read(16)
+            attachment.seek(0)
+
+            valid_file = (
+                (extension in {"jpg", "jpeg"} and
+                 header.startswith(b"\xff\xd8\xff"))
+                or
+                (extension == "png" and
+                 header.startswith(b"\x89PNG\r\n\x1a\n"))
+                or
+                (extension == "pdf" and
+                 header.startswith(b"%PDF-"))
+            )
+
+            if not valid_file:
+                return render_template(
+                    "submit_complaint.html",
+                    error="Invalid attachment file."
+                )
+
+            attachment_name = f"{uuid.uuid4().hex}.{extension}"
         # =========================
         # AI ANALYSIS
         # =========================
@@ -907,7 +918,7 @@ def new_complaint():
 
                 department_id = department_row["department_id"]
 
-                # Save complaint
+                              # Save complaint
                 sql = """
                     INSERT INTO complaints
                     (
@@ -920,10 +931,11 @@ def new_complaint():
                         priority,
                         department,
                         department_id,
-                        status
+                        status,
+                        attachment
                     )
                     VALUES (%s, %s, %s, %s, %s,
-                            %s, %s, %s, %s, %s)
+                            %s, %s, %s, %s, %s, %s)
                 """
 
                 cursor.execute(sql, (
@@ -936,7 +948,8 @@ def new_complaint():
                     priority,
                     department,
                     department_id,
-                    "Pending"
+                    "Pending",
+                    attachment_name
                 ))
 
                 # Get new complaint database ID
@@ -1005,7 +1018,14 @@ def new_complaint():
                         notification_message,
                         notification_type
                     ))
-
+            # Save attachment
+            if attachment_name:
+                attachment.save(
+                    os.path.join(
+                        app.config["UPLOAD_FOLDER"],
+                        attachment_name
+                    )
+                )
             connection.commit()
 
             return redirect(
@@ -1129,7 +1149,40 @@ def complaint_details(complaint_id):
         complaint=complaint
     )
 
+@app.route("/customer/attachment/<complaint_id>")
+def download_attachment(complaint_id):
 
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    connection = get_db_connection()
+
+    try:
+        with connection.cursor() as cursor:
+
+            cursor.execute("""
+                SELECT attachment
+                FROM complaints
+                WHERE complaint_id = %s
+                AND user_id = %s
+            """, (
+                complaint_id,
+                session["user_id"]
+            ))
+
+            complaint = cursor.fetchone()
+
+    finally:
+        connection.close()
+
+    if not complaint or not complaint["attachment"]:
+        return "Attachment not found.", 404
+
+    return send_from_directory(
+        app.config["UPLOAD_FOLDER"],
+        complaint["attachment"],
+        as_attachment=True
+    )
 # =========================
 # NOTIFICATIONS
 # =========================
@@ -1543,7 +1596,7 @@ def admin_dashboard():
 
             # AI Analysis Coverage
             cursor.execute("""
-                SELECT COUNT(*) AS total
+                SELECT COUNT(DISTINCT c.id) AS total
                 FROM complaints c
                 INNER JOIN complaint_analysis a
                     ON c.id = a.complaint_id
@@ -3166,7 +3219,39 @@ def employee_complaint(complaint_id):
         "employee_complaint.html",
         complaint=complaint
     )
+@app.route("/employee/attachment/<complaint_id>")
+def employee_download_attachment(complaint_id):
 
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    if session.get("role") not in ["employee", "admin"]:
+        return "Access Denied", 403
+
+    connection = get_db_connection()
+
+    try:
+        with connection.cursor() as cursor:
+
+            cursor.execute("""
+                SELECT attachment
+                FROM complaints
+                WHERE complaint_id = %s
+            """, (complaint_id,))
+
+            complaint = cursor.fetchone()
+
+    finally:
+        connection.close()
+
+    if not complaint or not complaint["attachment"]:
+        return "Attachment not found.", 404
+
+    return send_from_directory(
+        app.config["UPLOAD_FOLDER"],
+        complaint["attachment"],
+        as_attachment=True
+    )
 # =========================
 # EMPLOYEE URGENT COMPLAINTS
 # =========================

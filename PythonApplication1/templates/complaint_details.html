@@ -893,7 +893,7 @@
                                         Priority
                                     </div>
                                     <div class="info-value">
-                                        {{ complaint.ai_priority or "Normal" }}
+                                        {{ complaint.ai_priority or "Pending Analysis" }}
                                     </div>
                                 </div>
 
@@ -928,7 +928,14 @@
                             <div class="description">
                                 {{ complaint.description }}
                             </div>
-
+                            {% if complaint.attachment %}
+                            <div style="margin-top: 20px;">
+                                <a href="{{ url_for('download_attachment', complaint_id=complaint.complaint_id) }}"
+                                   style="color: #79B0FF; text-decoration: none;">
+                                    📎 Download Attachment
+                                </a>
+                            </div>
+                            {% endif %}
                         </div>
 
                         <!-- RESOLUTION -->
@@ -1003,7 +1010,7 @@
                             <div class="ai-row">
                                 <span class="ai-name">Priority</span>
                                 <span class="ai-value">
-                                    {{ complaint.ai_priority or "Normal" }}
+                                    {{ complaint.ai_priority or "Pending Analysis" }}
                                 </span>
                             </div>
 
@@ -1037,7 +1044,11 @@
                                     <span class="dot"></span>
                                     <h4>AI Analysis</h4>
                                     <p>
-                                        Complaint analysis is being processed.
+                                        {% if complaint.ai_category and complaint.ai_sentiment and complaint.ai_priority %}
+                                        Complaint analysis completed successfully.
+                                        {% else %}
+                                        Complaint analysis is pending.
+                                        {% endif %}
                                     </p>
                                 </div>
 
@@ -1066,7 +1077,7 @@
                             </p>
 
                             <span class="priority">
-                                Priority: {{ complaint.ai_priority or "Normal" }}
+                                Priority: {{ complaint.ai_priority or "Pending Analysis" }}
                             </span>
 
                         </div>

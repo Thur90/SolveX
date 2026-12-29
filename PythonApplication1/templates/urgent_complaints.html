@@ -876,7 +876,7 @@
                     <h2>Immediate Attention Required</h2>
                     <p>
                         These complaints have been identified
-                        as urgent by the SolveX AI system.
+                        as urgent using keyword-based priority detection.
                     </p>
                 </div>
 
@@ -895,7 +895,7 @@
 
             <div class="table-header">
                 <h3>Urgent Complaint Queue</h3>
-                <span>AI Priority Detection</span>
+                <span>Keyword-based Priority Detection</span>
             </div>
 
             {% if complaints %}
@@ -949,10 +949,10 @@
                             </td>
 
                             <td>
-                                {% set sentiment = (complaint.sentiment or 'Neutral')|lower %}
+                                {% set sentiment = (complaint.sentiment or 'Pending Analysis')|lower|replace(' ', '-') %}
 
                                 <span class="sentiment {{ sentiment }}">
-                                    {{ complaint.sentiment or "Neutral" }}
+                                    {{ complaint.sentiment or "Pending Analysis" }}
                                 </span>
                             </td>
 

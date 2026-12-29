@@ -815,7 +815,7 @@
                     <small>Customer Portal</small>
 
                     <h1>
-                        Good Morning, {{ user_name }} 👋
+                        Welcome, {{ user_name }} 👋
                     </h1>
 
                 </div>
@@ -1143,7 +1143,11 @@
                         </strong>
 
                         <span class="active-dot">
-                            ● Active
+                            {% if total_complaints > 0 %}
+                            Complaint Insights
+                            {% else %}
+                            No Data Yet
+                            {% endif %}
                         </span>
 
                     </div>

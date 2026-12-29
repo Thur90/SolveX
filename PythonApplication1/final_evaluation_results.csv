@@ -1,0 +1,7 @@
+Metric,Result
+Training Samples,300
+Testing Samples,150
+Accuracy (%),72.0
+Precision (%),72.14
+Recall (%),72.0
+F1-score (%),71.89

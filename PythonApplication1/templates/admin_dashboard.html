@@ -989,55 +989,50 @@
                     </div>
                 </div>
 
+
                 <div class="overview">
 
                     <div class="overview-item">
-                        <span>AI Classification Accuracy</span>
-                        <strong>91%</strong>
+                        <span>AI Analysis Coverage</span>
+                        <strong>{{ ai_coverage }}%</strong>
                     </div>
 
                     <div class="progress">
                         <div class="progress-bar"
-                             style="width:91%">
+                             style="width:{{ ai_coverage }}%">
                         </div>
                     </div>
 
                     <div class="overview-item">
                         <span>Complaints Resolved</span>
-                        <strong>
-                            {% if total_complaints > 0 %}
-                            {{ ((resolved_complaints / total_complaints) * 100) | round(0) | int }}%
-                            {% else %}
-                            0%
-                            {% endif %}
-                        </strong>
+                        <strong>{{ resolved_percentage }}%</strong>
                     </div>
 
                     <div class="progress">
                         <div class="progress-bar"
-                             style="width:{{ ((resolved_complaints / total_complaints) * 100) | round(0) | int if total_complaints > 0 else 0 }}%">
+                             style="width:{{ resolved_percentage }}%">
                         </div>
                     </div>
 
                     <div class="overview-item">
-                        <span>Employee Utilization</span>
-                        <strong>84%</strong>
+                        <span>Complaints In Progress</span>
+                        <strong>{{ in_progress_percentage }}%</strong>
                     </div>
 
                     <div class="progress">
                         <div class="progress-bar"
-                             style="width:84%">
+                             style="width:{{ in_progress_percentage }}%">
                         </div>
                     </div>
 
                     <div class="overview-item">
-                        <span>Customer Satisfaction</span>
-                        <strong>89%</strong>
+                        <span>Pending Complaints</span>
+                        <strong>{{ pending_percentage }}%</strong>
                     </div>
 
                     <div class="progress">
                         <div class="progress-bar"
-                             style="width:89%">
+                             style="width:{{ pending_percentage }}%">
                         </div>
                     </div>
 
